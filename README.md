@@ -4,7 +4,7 @@ O LaTeX é uma das melhores opções para escrever documentos com equações, gr
 
 > **Ressalva:** As configurações a seguir foram testadas no **Windows**. Alguns passos ou caminhos podem variar ou ser desnecessários em outros sistemas operacionais.
 
-## Instalação
+# Instalação
 
 A primeira etapa, após **[instalar o VS Code ](https://code.visualstudio.com/download)**, consiste em baixar programas necessários para compilar o código:
 
@@ -29,7 +29,7 @@ Podem ser instaladas diretamente pela aba de Extensões (`Ctrl + Shift + X`) no 
 
 > **Nota:** Após instalar o MiKTeX e o Strawberry Perl, **reinicie o VS Code** antes de tentar compilar seu primeiro projeto para que o editor reconheça os novos programas no sistema.
 
-## Configuração das personalizações
+# Configuração das personalizações
 
 Todas as funções extras a seguir são ativadas inserindo chaves no arquivo de configurações do usuário (`settings.json`):
 
@@ -39,8 +39,66 @@ Todas as funções extras a seguir são ativadas inserindo chaves no arquivo de 
 
 > **Cuidado:** atente-se ao uso das vírgulas, aspas e dois-pontos.
 
-Caso tenha baixado todas as extensões, pode-se copiar as [settings.json](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/settings.json)**
+Caso tenha baixado todas as extensões, pode-se copiar as **[settings.json](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/settings.json)**
 
-```text
-ATENÇÃO: várias configurações do "settings.json" disponível dependem da estrutura de pastas utilizado para organizar o arquivo
+>ATENÇÃO: várias configurações do "settings.json" disponível dependem da estrutura
+de pastas utilizada para organizar o arquivo, sendo recomendado adaptá-la
+conforme detalhado em "ESTRUTURA DE PASTAS".
+
+### Escrita e Visualização
+
+Estas opções melhoram a legibilidade de blocos de código, organizam parágrafos longos e evitam distrações durante a escrita:
+
+```bash
+{
+    "editor.wordWrap": "on",
+    "editor.rulers":,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.guides.bracketPairs": true,
+    "editor.guides.indentation": true,
+    "editor.autoClosingBrackets": "always",
+    "editor.autoClosingQuotes": "always",
+    "editor.autoSurround": "languageDefined",
+    "editor.formatOnPaste": false,
+    "editor.suggestSelection": "recentlyUsedByPrefix",
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": false
+    },
+    "editor.inlineSuggest.showToolbar": "never",
+    "editor.inlineSuggest.edits.showCollapsed": true,
+    "editor.inlineSuggest.suppressSuggestions": true
+    "workbench.editor.empty.hint": "hidden",
+    "editor.inlineSuggest.edits.allowCodeShifting": "never",
+    "editor.inlineSuggest.edits.renderSideBySide": "never",
+}
 ```
+
+* **Conforto visual (`wordWrap`, `rulers`):** Quebra linhas longas na tela sem alterar o arquivo real e exibe réguas de referência nas colunas 80 e 120.
+* **Rastreamento de blocos (`bracketPairColorization`, `guides`):** Colore pares de chaves `{}` e desenha guias verticais de indentação, facilitando encontrar chaves abertas em fórmulas e comandos.
+* **Digitação rápida (`autoClosing`, `autoSurround`, `formatOnPaste`):** Fecha chaves/aspas sozinho, permite envolver textos selecionados com chaves sem apagá-los e evita bagunçar a formatação ao colar trechos.
+  
+  * Permite selecionar o texto e, quando digitar chave `{`, o texto fica fechado por elas ao invés de ser apagado
+
+* **Foco sem poluição (`quickSuggestions`, `inlineSuggest`):** Prioriza sugestões recentes, desativa o menu de autocompletar dentro de comentários e oculta barras flutuantes invasivas.
+* **Interface limpa e estável (`empty.hint`, `inlineSuggest`):** Oculta mensagens na tela inicial vazia e impede que sugestões automáticas empurrem ou dividam seu texto enquanto você escreve.
+
+### Visualização do PDF, SyncTeX e Interface
+
+Estas configurações organizam a tela dividida entre código e PDF e ativam a navegação cruzada:
+```bash
+{
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.view.pdf.tab.editorGroup": "right",
+    "latex-workshop.view.pdf.tab.openDelay": 500,
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click",
+    "debug.breakpointsView.presentation": "tree"
+}
+```
+
+* **Tela dividida automática (`view.pdf`):** Abre o PDF em uma aba interna à direita da tela, logo ao lado do código `.tex`, com um pequeno atraso de 500 ms para garantir estabilidade na abertura.
+* **Navegação cruzada (`synctex`):** Sincroniza a posição do PDF após cada compilação e permite usar `Ctrl + Clique` no PDF para pular direto para a linha exata no código.
+* **Depuração organizada (`debug`):** Exibe pontos de parada em formato de árvore caso utilize o editor para outras linguagens de programação.
+
