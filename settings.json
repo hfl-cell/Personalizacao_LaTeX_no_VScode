@@ -19,6 +19,10 @@
         "comments": false,
         "strings": false
     },
+        "[latex]": {
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": false
+    },
     "latex-utilities.formattedPaste.imagePathOverride": "${currentFileDir}/../imagens",
     "latex-utilities.formattedPaste.image.template": "\\begin{figure}[H]\n\t\\centering\n\t\\caption{${1:${imageFileNameWithoutExt}}}\n\t\\label{fig:${imageFileNameWithoutExt}}\n\t\\includegraphics[width=0.8\\linewidth]{imagens/${imageFilePath}}\n\n\t\\footnotesize{Fonte: ${2:Elaborado pelo autor.}}\n\\end{figure}",
     "workbench.editor.empty.hint": "hidden",
@@ -177,9 +181,6 @@
             "env": {}
         }
     ],
-    "editor.formatOnSave": false,
-    "editor.defaultFormatter": "James-Yu.latex-workshop"
-    },
     "latex-workshop.latex.recipes": [
         {
             "name": "1. Compilacao Completa (latexmk)",
