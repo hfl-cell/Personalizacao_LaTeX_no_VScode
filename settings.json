@@ -177,15 +177,31 @@
             "env": {}
         }
     ],
-    "[latex]": {
-        "editor.formatOnSave": false,
-        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "James-Yu.latex-workshop"
     },
     "latex-workshop.latex.recipes": [
         {
-            "name": "Compilacao Rapida (1x)",
+            "name": "1. Compilacao Completa (latexmk)",
+            "tools": [
+                "latexmk",
+                "copiar-pdf"
+            ]
+        },
+        {
+            "name": "2. Compilacao Rapida (1x)",
             "tools": [
                 "pdflatex-rapido",
+                "copiar-pdf"
+            ]
+        },
+        {
+            "name": "3. Manual (pdflatex + biber + pdflatex 2x)",
+            "tools": [
+                "pdflatex",
+                "biber",
+                "pdflatex",
+                "pdflatex",
                 "copiar-pdf"
             ]
         }
