@@ -1,0 +1,237 @@
+{
+    "editor.inlineSuggest.showToolbar": "never",
+    "editor.inlineSuggest.edits.showCollapsed": true,
+    "editor.inlineSuggest.suppressSuggestions": true,
+    "editor.bracketPairColorization.enabled": true,
+    "editor.wordWrap": "on",
+    "editor.rulers": [80, 120],
+    "editor.autoClosingBrackets": "always",
+    "editor.autoClosingQuotes": "always",
+    "editor.autoSurround": "languageDefined",
+    "editor.guides.indentation": true,
+    "editor.guides.bracketPairs": true,
+    "editor.formatOnPaste": false,
+    "editor.suggestSelection": "recentlyUsedByPrefix",
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": false
+    },
+    "latex-utilities.formattedPaste.imagePathOverride": "${currentFileDir}/../imagens",
+    "latex-utilities.formattedPaste.image.template": "\\begin{figure}[H]\n\t\\centering\n\t\\caption{${1:${imageFileNameWithoutExt}}}\n\t\\label{fig:${imageFileNameWithoutExt}}\n\t\\includegraphics[width=0.8\\linewidth]{imagens/${imageFilePath}}\n\n\t\\footnotesize{Fonte: ${2:Elaborado pelo autor.}}\n\\end{figure}",
+    "workbench.editor.empty.hint": "hidden",
+    "latex-workshop.view.pdf.viewer": "tab",
+    "latex-workshop.view.pdf.tab.editorGroup": "right",
+    "latex-workshop.view.pdf.tab.openDelay": 500,
+    "latex-workshop.synctex.afterBuild.enabled": true,
+    "latex-workshop.view.pdf.internal.synctex.keybinding": "ctrl-click",
+    "debug.breakpointsView.presentation": "tree",
+    "editor.inlineSuggest.edits.allowCodeShifting": "never",
+    "editor.inlineSuggest.edits.renderSideBySide": "never",
+    "ltex.language": "pt-BR",
+    "ltex.diagnosticSeverity": {
+    "MORFOLOGIK_RULE_PT_BR": "error",
+    "default": "hint"},
+    "ltex.additionalRules.motherTongue": "pt-BR",
+    "ltex.checkFrequency": "manual",
+    "ltex.additionalRules.enablePickyRules": true,
+    "ltex.statusBarItem": true,
+    "ltex.java.maximumHeapSize": 512,
+    "ltex.sentenceCacheSize": 500,
+    "ltex.clearDiagnosticsWhenClosingFile": true,
+    "ltex.latex.commands": {
+        "\\documentclass[]{}": "ignore",
+        "\\documentclass{}": "ignore",
+        "\\usepackage[]{}": "ignore",
+        "\\usepackage{}": "ignore",
+        "\\input{}": "ignore",
+        "\\include{}": "ignore",
+        "\\bibliography{}": "ignore",
+        "\\bibliographystyle{}": "ignore",
+        "\\addbibresource{}": "ignore",
+        "\\newcommand{}{}": "ignore",
+        "\\newcommand{}[]{}": "ignore",
+        "\\renewcommand{}{}": "ignore",
+        "\\DeclareMathOperator{}{}": "ignore",
+        "\\label{}": "ignore",
+        "\\ref{}": "ignore",
+        "\\eqref{}": "ignore",
+        "\\pageref{}": "ignore",
+        "\\autoref{}": "ignore",
+        "\\cref{}": "ignore",
+        "\\Cref{}": "ignore",
+        "\\url{}": "ignore",
+        "\\href{}{}": "dummy",
+        "\\cite{}": "dummy",
+        "\\cite[]{}": "dummy",
+        "\\citet{}": "dummy",
+        "\\citep{}": "dummy",
+        "\\citeonline{}": "dummy",
+        "\\apud{}{}": "dummy",
+        "\\includegraphics[]{}": "ignore",
+        "\\includegraphics{}": "ignore",
+        "\\graphicspath{}": "ignore",
+        "\\lstset{}": "ignore",
+        "\\lstinline{}": "dummy",
+        "\\verb||": "dummy",
+        "\\texttt{}": "dummy",
+        "\\todo{}": "ignore",
+        "\\color{}": "ignore",
+        "\\textcolor{}{}": "vowelDummy",
+        "\\vspace{}": "ignore",
+        "\\hspace{}": "ignore",
+        "\\setlength{}{}": "ignore",
+        "\\setcounter{}{}": "ignore"
+    },
+    "ltex.latex.environments": {
+        "equation": "ignore",
+        "equation*": "ignore",
+        "align": "ignore",
+        "align*": "ignore",
+        "gather": "ignore",
+        "gather*": "ignore",
+        "multline": "ignore",
+        "multline*": "ignore",
+        "eqnarray": "ignore",
+        "eqnarray*": "ignore",
+        "lstlisting": "ignore",
+        "minted": "ignore",
+        "verbatim": "ignore",
+        "tikzpicture": "ignore",
+        "tikzcd": "ignore",
+        "pgfpicture": "ignore",
+        "tabular": "ignore",
+        "tabularx": "ignore",
+        "longtable": "ignore",
+        "array": "ignore"},
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.message.badbox.show": "none",
+    "latex-workshop.intellisense.package.enabled": true,
+    "latex-workshop.latex.outDir": "%DIR%/built",
+    "latex-workshop.latex.clean.method": "glob",
+    "latex-workshop.latex.clean.subfolder.enabled": true,
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "copiar-pdf",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "Copy-Item -Path '%OUTDIR%/%DOCFILE%.pdf' -Destination '%DIR%/' -Force"
+            ]
+        },
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pdflatex-rapido",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "xelatex",
+            "command": "xelatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "--output-directory=%OUTDIR%",
+                "%DOCFILE%"
+            ],
+            "env": {}
+        }
+    ],
+    "latex-workshop.latex.outDir.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.idx",
+        "*.ind",
+        "*.lof",
+        "*.lot",
+        "*.toc",
+        "*.out",
+        "*.acn",
+        "*.acr",
+        "*.alg",
+        "*.glg",
+        "*.glo",
+        "*.gls",
+        "*.ist",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.fmt"
+    ],
+    "[latex]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    },
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "Compilacao Rapida (1x)",
+            "tools": [
+                "pdflatex-rapido",
+                "copiar-pdf"
+            ]
+        }
+    ],
+    "autoProfileSwitcher.mapping": [
+        {
+            "profile": "LaTeX",
+            "extensions": [
+                "tex",
+                "bib",
+                "cls",
+                "sty"
+            ]
+        },
+        {
+            "profile": "Python",
+            "extensions": [
+                "py",
+                "ipynb"
+            ]
+        }
+    ],
+    "autoProfileSwitcher.disableForWorkspace": false,
+    "explorer.confirmDelete": false
+}
