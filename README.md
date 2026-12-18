@@ -102,6 +102,27 @@ Estas configurações organizam a tela dividida entre código e PDF e ativam a n
 * **Navegação cruzada (`synctex`):** Sincroniza a posição do PDF após cada compilação e permite usar `Ctrl + Clique` no PDF para pular direto para a linha exata no código.
 * **Depuração organizada (`debug`):** Exibe pontos de parada em formato de árvore caso utilize o editor para outras linguagens de programação.
 
+## Comportamento Geral e Autocompletar
+Controla a compilação automática ao salvar, silencia avisos visuais irrelevantes e ativa sugestões inteligentes de pacotes:
+
+```json
+{
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.message.badbox.show": "none",
+    "latex-workshop.intellisense.package.enabled": true,
+    "latex-workshop.intellisense.package.enabled": true,
+    "[latex]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    }
+}
+```
+* **`autoBuild.run`:** Compila o documento automaticamente toda vez que você pressiona `Ctrl + S`.
+* **`message.badbox.show`:** Oculta avisos de *Overfull/Underfull hbox* (pequenos ajustes de margem que poluem o painel de problemas).
+* **`intellisense.package.enabled`:** Lê os pacotes declarados no `\usepackage{...}` e oferece autocompletar para os comandos específicos deles.
+* **`[latex]`:** Define o *LaTeX Workshop* como formatador padrão, mas impede que o código seja reformatado sozinho ao salvar (`formatOnSave: false`).
+* **Sugestões contextuais:** Analisa automaticamente os pacotes declarados com `\usepackage{...}` no preâmbulo do arquivo e habilita o autocompletar (IntelliSense) apenas para os comandos e ambientes pertencentes a eles, evitando sugestões de comandos indisponíveis no projeto.
+
 ## Corretor Ortográfico e Gramatical (LTeX+)
 
 Estas opções configuram a revisão em **português (Brasil)** com foco em escrita acadêmica e impedem que o corretor aponte falsos erros em equações, tabelas, códigos e citações:
@@ -261,33 +282,42 @@ Enquanto o **LTeX+** é excelente para capturar erros rápidos de ortografia e c
 * **[Continue](https://visualstudio.com):** Extensão gratuita que permite conectar modelos como **Gemini**, **ChatGPT** ou modelos locais via **Ollama**. Basta selecionar um parágrafo, pressionar `Ctrl + I` e solicitar a revisão gramatical mantendo os comandos LaTeX intactos.
 * **GitHub Copilot:** Disponível gratuitamente para estudantes e docentes via *GitHub Education*, permite revisar trechos e sugerir melhorias diretamente no editor.
 
-## Comportamento Geral e Autocompletar
-Controla a compilação automática ao salvar, silencia avisos visuais irrelevantes e ativa sugestões inteligentes de pacotes:
-
-```json
-{
-    "latex-workshop.latex.autoBuild.run": "onSave",
-    "latex-workshop.message.badbox.show": "none",
-    "latex-workshop.intellisense.package.enabled": true,
-    "[latex]": {
-        "editor.formatOnSave": false,
-        "editor.defaultFormatter": "James-Yu.latex-workshop"
-    }
-}
-```
-* **`autoBuild.run`:** Compila o documento automaticamente toda vez que você pressiona `Ctrl + S`.
-* **`message.badbox.show`:** Oculta avisos de *Overfull/Underfull hbox* (pequenos ajustes de margem que poluem o painel de problemas).
-* **`intellisense.package.enabled`:** Lê os pacotes declarados no `\usepackage{...}` e oferece autocompletar para os comandos específicos deles.
-* **`[latex]`:** Define o *LaTeX Workshop* como formatador padrão, mas impede que o código seja reformatado sozinho ao salvar (`formatOnSave: false`).
-
----
-
 ## Pasta de Saída (`built/`) e Limpeza de Arquivos Temporários
 Evita que a pasta principal do projeto fique poluída com dezenas de arquivos auxiliares (`.aux`, `.log`, `.toc`), enviando tudo para uma subpasta dedicada:
 
 ```json
 {
     "latex-workshop.latex.outDir": "%DIR%/built",
+        "latex-workshop.latex.outDir.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.idx",
+        "*.ind",
+        "*.lof",
+        "*.lot",
+        "*.toc",
+        "*.out",
+        "*.acn",
+        "*.acr",
+        "*.alg",
+        "*.glg",
+        "*.glo",
+        "*.gls",
+        "*.ist",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.fmt"
+    ],
+}
+```
+* **`outDir`:** Direciona todos os arquivos gerados na compilação para a subpasta `built/` dentro do diretório do projeto, especificado pelo comando seguinte.
+
+Além disso, pode-se limpar os arquivos temporários da pasta principal após compilar:
+
+```json
+{
     "latex-workshop.latex.clean.method": "glob",
     "latex-workshop.latex.clean.subfolder.enabled": true,
     "latex-workshop.latex.clean.fileTypes": [
@@ -314,11 +344,11 @@ Evita que a pasta principal do projeto fique poluída com dezenas de arquivos au
     ]
 }
 ```
-* **`outDir`:** Direciona todos os arquivos gerados na compilação para a subpasta `built/` dentro do diretório do projeto.
+
 * **`clean.method` e `subfolder.enabled`:** Configura a ferramenta de limpeza para varrer também subpastas usando padrões de extensão (`glob`).
 * **`clean.fileTypes`:** Lista todas as extensões temporárias que devem ser apagadas ao acionar o comando de limpeza (*Clean auxiliary files*).
 
----
+> Nota, isso pode impedir que funções que dependam de arquivos temporários, como os sumários e citações, operem. Além de aumentar o tempo de recompilar. Por isso, não se recomenda frente à opção anterior: redirecionar os temporários.
 
 ## Ferramentas de Compilação (`tools`)
 Define os comandos individuais que o VS Code pode executar no terminal por trás das cenas, incluindo um script em PowerShell para trazer o PDF final de volta à pasta raiz:
@@ -397,25 +427,43 @@ Define os comandos individuais que o VS Code pode executar no terminal por trás
 }
 ```
 * **Compiladores (`latexmk`, `pdflatex`, `xelatex`, `biber`):** Configurados com `-synctex=1` (para permitir o clique cruzado entre código e PDF), `-interaction=nonstopmode` (para não travar em avisos menores) e saída apontada para `%OUTDIR%` (`built/`).
-* **`copiar-pdf` *(exclusivo Windows)*:** Como os arquivos vão para a pasta `built/`, esta ferramenta usa o PowerShell para copiar automaticamente o `.pdf` final para a pasta principal (`%DIR%/`), facilitando o acesso rápido ao documento pronto.
-
----
+* **`copiar-pdf` *(exclusivo Windows)*:** Como os arquivos vão para a pasta `built/`, esta ferramenta usa o PowerShell para copiar automaticamente o `.pdf` final para a pasta principal (`%DIR%/`), facilitando o acesso rápido ao documento pronto e evitando que o original seja alterado, travando a compilação
 
 ## Receitas de Compilação (`recipes`)
-Combina as ferramentas definidas acima em fluxos prontos que aparecem no menu de compilação do **LaTeX Workshop**:
+Combina as ferramentas definidas acima em fluxos prontos que aparecem no menu de compilação do **LaTeX Workshop**, bastando clicar nele para executar:
 
 ```json
-{
     "latex-workshop.latex.recipes": [
         {
-            "name": "Compilacao Rapida (1x)",
+            "name": "1. Compilacao Completa (latexmk)",
+            "tools": [
+                "latexmk",
+                "copiar-pdf"
+            ]
+        },
+        {
+            "name": "2. Compilacao Rapida (1x)",
             "tools": [
                 "pdflatex-rapido",
                 "copiar-pdf"
             ]
+        },
+        {
+            "name": "3. Manual (pdflatex + biber + pdflatex 2x)",
+            "tools": [
+                "pdflatex",
+                "biber",
+                "pdflatex",
+                "pdflatex",
+                "copiar-pdf"
+            ]
         }
     ]
-}
+
 ```
-* **`Compilacao Rapida (1x)`:** Executa o `pdflatex` apenas uma vez (ideal para visualizar ajustes rápidos de texto sem precisar recompilar bibliografia e referências cruzadas) e em seguida executa `copiar-pdf` para atualizar o PDF na pasta raiz.
+1. Compilacao Completa (latexmk): É a principal (roda ao apertar Ctrl + S). Resolve texto, sumário, figuras e referências automaticamente.
+2. Compilacao Rapida (1x): Útil em documentos gigantes quando você só quer ver uma mudança de texto rápido sem esperar a bibliografia recompilar.
+3. Manual (pdflatex + biber...): Receita clássica de segurança caso o latexmk engasgue com alguma atualização de bibliografia (.bib).
+  
+>Nota: ao salvar (`Ctrl + S`), a primeira receita é utilizada por padrão.
 
