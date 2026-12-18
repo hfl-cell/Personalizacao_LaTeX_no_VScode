@@ -261,4 +261,161 @@ Enquanto o **LTeX+** é excelente para capturar erros rápidos de ortografia e c
 * **[Continue](https://visualstudio.com):** Extensão gratuita que permite conectar modelos como **Gemini**, **ChatGPT** ou modelos locais via **Ollama**. Basta selecionar um parágrafo, pressionar `Ctrl + I` e solicitar a revisão gramatical mantendo os comandos LaTeX intactos.
 * **GitHub Copilot:** Disponível gratuitamente para estudantes e docentes via *GitHub Education*, permite revisar trechos e sugerir melhorias diretamente no editor.
 
+## Comportamento Geral e Autocompletar
+Controla a compilação automática ao salvar, silencia avisos visuais irrelevantes e ativa sugestões inteligentes de pacotes:
+
+```json
+{
+    "latex-workshop.latex.autoBuild.run": "onSave",
+    "latex-workshop.message.badbox.show": "none",
+    "latex-workshop.intellisense.package.enabled": true,
+    "[latex]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    }
+}
+```
+* **`autoBuild.run`:** Compila o documento automaticamente toda vez que você pressiona `Ctrl + S`.
+* **`message.badbox.show`:** Oculta avisos de *Overfull/Underfull hbox* (pequenos ajustes de margem que poluem o painel de problemas).
+* **`intellisense.package.enabled`:** Lê os pacotes declarados no `\usepackage{...}` e oferece autocompletar para os comandos específicos deles.
+* **`[latex]`:** Define o *LaTeX Workshop* como formatador padrão, mas impede que o código seja reformatado sozinho ao salvar (`formatOnSave: false`).
+
+---
+
+## Pasta de Saída (`built/`) e Limpeza de Arquivos Temporários
+Evita que a pasta principal do projeto fique poluída com dezenas de arquivos auxiliares (`.aux`, `.log`, `.toc`), enviando tudo para uma subpasta dedicada:
+
+```json
+{
+    "latex-workshop.latex.outDir": "%DIR%/built",
+    "latex-workshop.latex.clean.method": "glob",
+    "latex-workshop.latex.clean.subfolder.enabled": true,
+    "latex-workshop.latex.clean.fileTypes": [
+        "*.aux",
+        "*.bbl",
+        "*.blg",
+        "*.idx",
+        "*.ind",
+        "*.lof",
+        "*.lot",
+        "*.toc",
+        "*.out",
+        "*.acn",
+        "*.acr",
+        "*.alg",
+        "*.glg",
+        "*.glo",
+        "*.gls",
+        "*.ist",
+        "*.fls",
+        "*.log",
+        "*.fdb_latexmk",
+        "*.fmt"
+    ]
+}
+```
+* **`outDir`:** Direciona todos os arquivos gerados na compilação para a subpasta `built/` dentro do diretório do projeto.
+* **`clean.method` e `subfolder.enabled`:** Configura a ferramenta de limpeza para varrer também subpastas usando padrões de extensão (`glob`).
+* **`clean.fileTypes`:** Lista todas as extensões temporárias que devem ser apagadas ao acionar o comando de limpeza (*Clean auxiliary files*).
+
+---
+
+## Ferramentas de Compilação (`tools`)
+Define os comandos individuais que o VS Code pode executar no terminal por trás das cenas, incluindo um script em PowerShell para trazer o PDF final de volta à pasta raiz:
+
+```json
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "latexmk",
+            "command": "latexmk",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-pdf",
+                "-outdir=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "copiar-pdf",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-Command",
+                "Copy-Item -Path '%OUTDIR%/%DOCFILE%.pdf' -Destination '%DIR%/' -Force"
+            ]
+        },
+        {
+            "name": "pdflatex",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "pdflatex-rapido",
+            "command": "pdflatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "xelatex",
+            "command": "xelatex",
+            "args": [
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-output-directory=%OUTDIR%",
+                "%DOC%"
+            ],
+            "env": {}
+        },
+        {
+            "name": "biber",
+            "command": "biber",
+            "args": [
+                "--output-directory=%OUTDIR%",
+                "%DOCFILE%"
+            ],
+            "env": {}
+        }
+    ]
+}
+```
+* **Compiladores (`latexmk`, `pdflatex`, `xelatex`, `biber`):** Configurados com `-synctex=1` (para permitir o clique cruzado entre código e PDF), `-interaction=nonstopmode` (para não travar em avisos menores) e saída apontada para `%OUTDIR%` (`built/`).
+* **`copiar-pdf` *(exclusivo Windows)*:** Como os arquivos vão para a pasta `built/`, esta ferramenta usa o PowerShell para copiar automaticamente o `.pdf` final para a pasta principal (`%DIR%/`), facilitando o acesso rápido ao documento pronto.
+
+---
+
+## Receitas de Compilação (`recipes`)
+Combina as ferramentas definidas acima em fluxos prontos que aparecem no menu de compilação do **LaTeX Workshop**:
+
+```json
+{
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "Compilacao Rapida (1x)",
+            "tools": [
+                "pdflatex-rapido",
+                "copiar-pdf"
+            ]
+        }
+    ]
+}
+```
+* **`Compilacao Rapida (1x)`:** Executa o `pdflatex` apenas uma vez (ideal para visualizar ajustes rápidos de texto sem precisar recompilar bibliografia e referências cruzadas) e em seguida executa `copiar-pdf` para atualizar o PDF na pasta raiz.
 
