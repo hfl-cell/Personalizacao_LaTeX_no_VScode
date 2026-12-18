@@ -45,7 +45,7 @@ Caso tenha baixado todas as extensões, pode-se copiar as **[settings.json](http
 de pastas utilizada para organizar o arquivo, sendo recomendado adaptá-la
 conforme detalhado em "ESTRUTURA DE PASTAS".
 
-### Escrita e Visualização
+## Escrita e Visualização
 
 Estas opções melhoram a legibilidade de blocos de código, organizam parágrafos longos e evitam distrações durante a escrita:
 
@@ -84,7 +84,7 @@ Estas opções melhoram a legibilidade de blocos de código, organizam parágraf
 * **Foco sem poluição (`quickSuggestions`, `inlineSuggest`):** Prioriza sugestões recentes, desativa o menu de autocompletar dentro de comentários e oculta barras flutuantes invasivas.
 * **Interface limpa e estável (`empty.hint`, `inlineSuggest`):** Oculta mensagens na tela inicial vazia e impede que sugestões automáticas empurrem ou dividam seu texto enquanto você escreve.
 
-### Visualização do PDF, SyncTeX e Interface
+## Visualização do PDF, SyncTeX e Interface
 
 Estas configurações organizam a tela dividida entre código e PDF e ativam a navegação cruzada:
 ```bash
