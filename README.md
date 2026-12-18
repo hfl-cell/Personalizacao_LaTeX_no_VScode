@@ -123,6 +123,21 @@ Controla a compilação automática ao salvar, silencia avisos visuais irrelevan
 * **`[latex]`:** Define o *LaTeX Workshop* como formatador padrão, mas impede que o código seja reformatado sozinho ao salvar (`formatOnSave: false`).
 * **Sugestões contextuais:** Analisa automaticamente os pacotes declarados com `\usepackage{...}` no preâmbulo do arquivo e habilita o autocompletar (IntelliSense) apenas para os comandos e ambientes pertencentes a eles, evitando sugestões de comandos indisponíveis no projeto.
 
+## Formatação do Código LaTeX (`defaultFormatter` e `formatOnSave`)
+
+```json
+{
+    "[latex]": {
+        "editor.defaultFormatter": "James-Yu.latex-workshop",
+        "editor.formatOnSave": false
+    }
+}
+```
+* **`defaultFormatter`:** Define o *LaTeX Workshop* como formatador oficial para arquivos `.tex`, permitindo organizar a indentação sob demanda com o atalho `Shift + Alt + F`.
+* **`formatOnSave`:** Desativa a formatação automática ao salvar (`Ctrl + S`), evitando que o editor altere quebras de linha ou alinhamentos personalizados de tabelas e equações.
+
+
+
 ## Corretor Ortográfico e Gramatical (LTeX+)
 
 Estas opções configuram a revisão em **português (Brasil)** com foco em escrita acadêmica e impedem que o corretor aponte falsos erros em equações, tabelas, códigos e citações:
