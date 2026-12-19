@@ -1,4 +1,38 @@
-## Corretor Ortográfico e Gramatical (LTeX+)
+# Corretores Ortográficos
+
+Para contribuir com o processo de escrita, é conveniente um revisor ortográfico que rode no programa de escrita. Nesse sentido, vale à pena destacar algumas opções:
+
+## Revisão Avançada com Inteligência Artificial
+
+
+
+* **[Continue](https://visualstudio.com):** Extensão gratuita que permite conectar modelos como **Gemini**, **ChatGPT** ou modelos locais via **Ollama**. Basta selecionar um parágrafo, pressionar `Ctrl + I` e solicitar a revisão gramatical mantendo os comandos LaTeX intactos.
+* **GitHub Copilot:** Disponível gratuitamente para estudantes e docentes via *GitHub Education*, permite revisar trechos e sugerir melhorias diretamente no editor.
+
+## LTeX+
+
+Diferente das anteriores, essa é uma extensão do próprio aplicativo, podendo rodar off-line e sem exigir grande poder computacional,  excelente para capturar erros rápidos de ortografia e concordância. Por isso, sendo um bom complemento ao anterior.
+
+### Instalação
+
+Essa extensão depende de um interpretador **[JAVA](https://adoptium.net/en-GB/temurin)** para rodar, sendo necessário tê-lo instalado. Nesse sentido, após baixar o interpretador, instale pela aba Extensões (`Ctrl + Shift + X`) do VS Code o corretor:
+
+ * **[LTeX+](https://ltex-plus.github.io/ltex-plus/vscode-ltex-plus/installation-usage-vscode-ltex-plus.html)**: corretor ortográfico para língua inglesa e portuguesa. Caso já tenha outro corretor, é dispensável.
+
+
+### Configuração do `settings.json`
+
+Se o corretor for executado seguindo os padrões de instalação, é comum que ocorram erros como: apontar erros gramaticais nos comandos LaTeX, travar o programa por uso excessivo de memória RAM, erro de língua de correção, dentre outros. Por isso, recomenda-se configurar algumas preferências de usuário, para tal:
+
+1. Abra a paleta de comandos com `Ctrl + Shift + P`.
+2. Digite e selecione **`Preferences: Open User Settings (JSON)`**.
+3. Adicione as configurações desejadas dentro das chaves `{ ... }`.
+
+> **Cuidado:** atente-se ao uso das vírgulas, aspas e dois-pontos.
+
+Os comandos serão especificados à seguir.
+
+#### Definindo linguagem e evitando alertas falsos
 
 Estas opções configuram a revisão em **português (Brasil)** com foco em escrita acadêmica e impedem que o corretor aponte falsos erros em equações, tabelas, códigos e citações:
 
@@ -87,7 +121,7 @@ Estas opções configuram a revisão em **português (Brasil)** com foco em escr
 
 Os códigos à seguir limitam o consumo de memória RAM e a frequência de correção, sendo recomendados para computadores mais antigos ou com documentos muito grandes.
 
-## Limitação de RAM (`sentenceCacheSize`, `maximumHeapSize`)
+#### Limitação de RAM (`sentenceCacheSize`, `maximumHeapSize`)
 
 Limita o uso de memória RAM do motor Java do corretor a 512 MB (evitando travamentos em computadores com pouca memória) e mantém até 500 frases verificadas em cache para acelerar revisões repetidas.
 
@@ -115,7 +149,7 @@ Outra forma de agilizar a correção e limitar o uso de RAM é usar comandos par
 ... (apenas esta seção será corrigida ao apertar Alt + L) ...
 ```
 
-### Frequência de Verificação (`ltex.checkFrequency`) e Atalho Manual
+#### Frequência de Verificação (`ltex.checkFrequency`) e Atalho Manual
 
 ```json
 {
@@ -151,8 +185,3 @@ Como o LTeX+ não possui uma tecla de atalho padrão de fábrica, você pode dis
 ```
 
 > **Dica:** Para limpar os sublinhados da tela após terminar a revisão, use o comando **`LTeX: Clear Diagnostics in Current Document`** na Paleta de Comandos.
-
-### Revisão Avançada com Inteligência Artificial (Opcional)
-Enquanto o **LTeX+** é excelente para capturar erros rápidos de ortografia e concordância offline, você pode combiná-lo com uma extensão de IA para revisar coesão, fluidez e estilo acadêmico:
-* **[Continue](https://visualstudio.com):** Extensão gratuita que permite conectar modelos como **Gemini**, **ChatGPT** ou modelos locais via **Ollama**. Basta selecionar um parágrafo, pressionar `Ctrl + I` e solicitar a revisão gramatical mantendo os comandos LaTeX intactos.
-* **GitHub Copilot:** Disponível gratuitamente para estudantes e docentes via *GitHub Education*, permite revisar trechos e sugerir melhorias diretamente no editor.
