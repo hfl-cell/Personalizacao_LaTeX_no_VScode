@@ -7,4 +7,5 @@ O LaTeX é uma das melhores opções para escrever documentos com equações, gr
 # SUMÁRIO
 <p align="left">
   <a href="Sessoes/README.instalacao.md" > Instalação e Personalizações </a>
-  <a **[Instalação e Personalizações](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.instalacao.md)** >
+  
+  <a href="Sessoes/README.LTeX.md" > Corretor Ortográfico </a>
