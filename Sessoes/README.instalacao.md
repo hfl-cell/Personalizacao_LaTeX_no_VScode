@@ -310,3 +310,35 @@ Combina as ferramentas definidas acima em fluxos prontos que aparecem no menu de
 3. Manual (pdflatex + biber...): Receita clássica de segurança caso o latexmk engasgue com alguma atualização de bibliografia (.bib).
   
 >Nota: ao salvar (`Ctrl + S`), a primeira receita é utilizada por padrão.
+
+## Colagem Inteligente de Imagens (LaTeX Utilities)
+
+Estas configurações permitem copiar uma imagem ou print de tela (`Print Screen` / `Win + Shift + S`) e colar diretamente no documento usando **`Ctrl + Alt + V`**. Para a extensão funcionar, é necessário dois blocos de código no `settings.json`:
+
+O primeiro salva seu arquivo de imagem, para o programa poder usá-la na compilação, sendo essencial:
+
+```json
+{
+    "latex-utilities.formattedPaste.imagePathOverride": "\${currentFileDir}/"seu_caminho",
+}
+```
+
+O comando salva o arquivo na pasta definida, a qual varia conforme organização do arquivo:
+
+* Caso queira salvar na pasta em que está o documento *`.tex`, use `"\${currentFileDir}"`.
+* Caso seu `.tex` esteja na raiz do projeto, altere para `"${currentFileDir}/imagens"`.
+* Caso seu projeto esteja dividido em pastas de capítulos e todas as imagens ficam na pasta da raiz `imagens/`. Defina para um nível acima do arquivo atual `"\${currentFileDir}"/../imagens`.
+
+Em seguida, um comando tem que especificar o templete do código LaTeX que organiza a imagem:
+
+```json
+{
+    "latex-utilities.formattedPaste.image.template": "\(\begin{figure}\)[H]\n\t\\centering\n\t\\caption{\${1:\({imageFileNameWithoutExt}}}\n\t\label{fig:\){imageFileNameWithoutExt}}\n\t\\includegraphics[width=0.8\\linewidth]{imagens/\({imageFilePath}}\n\n\t\footnotesize{Fonte:\){2:Elaborado pelo autor.}}\n\(\end{figure}\)"
+}
+```
+
+* **Template padrão ABNT (`image.template`):** Insere o ambiente `figure[H]` centralizado, com legenda superior (`\caption`), etiqueta (`\label`), largura ajustada em `0.8\linewidth` e rodapé de fonte (`\footnotesize{Fonte: ...}`).
+* **Navegação por `Tab` (`${1}` e `${2}`):** Ao colar, o cursor seleciona automaticamente a legenda para edição e, ao pressionar `Tab`, salta direto para o campo da fonte.
+
+> **Requisito no LaTeX:** Como o template utiliza o posicionamento fixo `[H]`, lembre-se de incluir `\usepackage{float}` no preâmbulo do seu documento.
+
