@@ -327,7 +327,7 @@ O comando salva o arquivo na pasta definida, a qual varia conforme organização
 
 * Caso queira salvar na pasta em que está o documento *`.tex`, use `"\${currentFileDir}"`.
 * Caso seu `.tex` esteja na raiz do projeto, altere para `"${currentFileDir}/imagens"`.
-* Caso seu projeto esteja dividido em pastas de capítulos e todas as imagens ficam na pasta da raiz `imagens/`. Defina para um nível acima do arquivo atual `"\${currentFileDir}"/../imagens`.
+* Caso seu projeto esteja dividido em pastas de capítulos e todas as imagens ficam na pasta da raiz `imagens/`. Defina para um nível acima do arquivo atual **`"\${currentFileDir}"/../imagens`**.
 
 Em seguida, um comando tem que especificar o templete do código LaTeX que organiza a imagem:
 
@@ -342,3 +342,6 @@ Em seguida, um comando tem que especificar o templete do código LaTeX que organ
 
 > **Requisito no LaTeX:** Como o template utiliza o posicionamento fixo `[H]`, lembre-se de incluir `\usepackage{float}` no preâmbulo do seu documento.
 
+### Atalho (Opicional)
+
+Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens, abra as configurações de atalho (`Ctrl+K+S`)
