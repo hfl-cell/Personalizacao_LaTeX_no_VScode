@@ -2,26 +2,19 @@
 
 Para contribuir com o processo de escrita, é conveniente um revisor ortográfico que rode no programa de escrita. Nesse sentido, vale à pena destacar algumas opções:
 
-## Revisão Avançada com Inteligência Artificial
-
-
-
-* **[Continue](https://visualstudio.com):** Extensão gratuita que permite conectar modelos como **Gemini**, **ChatGPT** ou modelos locais via **Ollama**. Basta selecionar um parágrafo, pressionar `Ctrl + I` e solicitar a revisão gramatical mantendo os comandos LaTeX intactos.
-* **GitHub Copilot:** Disponível gratuitamente para estudantes e docentes via *GitHub Education*, permite revisar trechos e sugerir melhorias diretamente no editor.
-
 ## LTeX+
 
-Diferente das anteriores, essa é uma extensão do próprio aplicativo, podendo rodar off-line e sem exigir grande poder computacional,  excelente para capturar erros rápidos de ortografia e concordância. Por isso, sendo um bom complemento ao anterior.
+Essa é uma extensão do próprio aplicativo, podendo rodar off-line e sem exigir grande poder computacional, excelente para capturar erros rápidos de ortografia e concordância. Por isso, sendo um bom complemento ao anterior.
 
 ### Instalação
-
+---
 Essa extensão depende de um interpretador **[JAVA](https://adoptium.net/en-GB/temurin)** para rodar, sendo necessário tê-lo instalado. Nesse sentido, após baixar o interpretador, instale pela aba Extensões (`Ctrl + Shift + X`) do VS Code o corretor:
 
  * **[LTeX+](https://ltex-plus.github.io/ltex-plus/vscode-ltex-plus/installation-usage-vscode-ltex-plus.html)**: corretor ortográfico para língua inglesa e portuguesa. Caso já tenha outro corretor, é dispensável.
 
 
 ### Configuração do `settings.json`
-
+---
 Se o corretor for executado seguindo os padrões de instalação, é comum que ocorram erros como: apontar erros gramaticais nos comandos LaTeX, travar o programa por uso excessivo de memória RAM, erro de língua de correção, dentre outros. Por isso, recomenda-se configurar algumas preferências de usuário, para tal:
 
 1. Abra a paleta de comandos com `Ctrl + Shift + P`.
@@ -185,3 +178,42 @@ Como o LTeX+ não possui uma tecla de atalho padrão de fábrica, você pode dis
 ```
 
 > **Dica:** Para limpar os sublinhados da tela após terminar a revisão, use o comando **`LTeX: Clear Diagnostics in Current Document`** na Paleta de Comandos.
+
+## Revisão Avançada com Inteligência Artificial(Opcional)
+
+São as opções mais modernas e potentes, sendo capazes não apenas de identificar falhas semânticas e sintáticas, mas também sugerir texto. Embora exijam geralmente grande poder computacional, assinaturas ou serviços em nuvem. Por isso, você pode combiná-las com uma extensão anterior, só utilizando a ferramenta mais potente na revisão final.
+
+### Opção 1: Usando o GitHub Copilot (Nativo no VS Code)
+O **GitHub Copilot** possui um plano gratuito integrado ao VS Code (com limite mensal de mensagens/edições) e acesso gratuito ilimitado para estudantes e professores verificados pelo [GitHub Education](https://github.com/education?locale=pt-BR).
+
+1. **Instalação:** Na aba de Extensões (`Ctrl + Shift + X`), instale o **GitHub Copilot** (a extensão **GitHub Copilot Chat** é instalada automaticamente junto) e faça login com sua conta do GitHub.
+2. **Revisão pontual com Edição Inline (`Ctrl + I`):**
+   * Selecione o parágrafo ou seção que deseja revisar no arquivo `.tex`.
+   * Pressione **`Ctrl + I`** para abrir a caixa de comando flutuante sobre o texto.
+   * Insira o prompt de revisão e pressione `Enter`.
+   * O VS Code exibirá as alterações propostas em **vermelho** (texto original) e **verde** (texto corrigido). Pressione **`Ctrl + Enter`** para aceitar ou **`Esc`** para descartar.
+3. **Revisão de arquivo inteiro ou múltiplas seções (Copilot Edits):**
+   * Abra o painel lateral do Copilot (`Ctrl + Alt + I`) e mude para a aba **Edits** (ou modo *Agent/Edit*).
+   * Adicione o arquivo `.tex` ao contexto e solicite a revisão de ortografia e estilo da seção desejada, aprovando ou rejeitando cada bloco alterado diretamente no editor.
+
+> **Dica de Configuração:** Como você desativou as sugestões automáticas invasivas no `settings.json` (`"editor.inlineSuggest.showToolbar": "never"`), o Copilot não vai atrapalhar sua digitação livre e só aparecerá quando você acionar o `Ctrl + I` ou o painel lateral.
+
+---
+
+### Opção 2: Usando a extensão Continue (API Própria ou Offline)
+Caso prefira usar sua própria chave de API (como **Google Gemini**, **ChatGPT/OpenAI** ou **Claude**) ou rodar modelos 100% gratuitos e offline no seu computador via **Ollama**:
+
+1. **Instalação:** Instale a extensão **[Continue]([https://visualstudio.com](https://marketplace.visualstudio.com/items?itemName=Continue.continue))** pela loja do VS Code.
+2. **Configuração do Modelo:** Clique no ícone do Continue na barra lateral esquerda, escolha seu provedor (ex: *Google Gemini* ou *Ollama*) e insira sua chave de API.
+3. **Como revisar:** Selecione o trecho no arquivo `.tex`, pressione **`Ctrl + I`** (ou `Ctrl + Shift + L`, conforme o atalho configurado), digite o pedido de revisão e aceite as mudanças com **`Ctrl + Enter`**.
+
+---
+
+### Prompts Recomendados para Revisão em LaTeX
+Para evitar que a IA traduza comandos, altere chaves de citação (`\cite`) ou modifique equações, utilize instruções explícitas como as abaixo:
+
+* **Revisão Gramatical e Ortográfica (Conservadora):**
+  > *"Corrija apenas erros de ortografia, acentuação, crase, pontuação e concordância verbal/nominal deste texto em português (PT-BR). Não mude o estilo de escrita nem reescreva frases sem necessidade. REGRA CRÍTICA: Mantenha todos os comandos, ambientes, equações e citações em LaTeX (\cite, \ref, \label, \textbf, etc.) exatamente intactos."*
+
+* **Aprimoramento de Estilo Acadêmico (Coesão e Clareza):**
+  > *"Revise este trecho para melhorar a fluidez, clareza, coesão e o tom formal/impessoal adequado a um texto científico em português (PT-BR). Elimine repetições de palavras e torne as frases mais diretas. REGRA CRÍTICA: Não altere, não traduza e não remova nenhum comando ou estrutura em LaTeX."*
