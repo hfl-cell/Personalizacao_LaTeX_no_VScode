@@ -37,12 +37,12 @@ Caso queira trocar de perfil, basta repetir o caminho: engrenagem > Perfis > Per
 
 Caso queira que a extensão seja trocada automaticamente à depender do tipo de arquivo aberto:
 
-1. Baixe a extensão **[Automatic Profale Switcher](https://marketplace.visualstudio.com/items?itemName=crendking.auto-profile-switcher)** em todos os perfis.
+1. Baixe a extensão **[Automatic Profale Switcher](https://marketplace.visualstudio.com/items?itemName=crendking.auto-profile-switcher)** em todos os perfis. Isso pode ser feito na primeira instalação clicando na engrenagem da extensão e em "Aplicar extensão a todos os perfis". 
 2. Para todos os perfiz existentes, abra a paleta de comandos com `Ctrl + Shift + P`.
-3.  Digite e selecione **`Preferences: Open User Settings (JSON)`**.
+3. Digite e selecione **`Preferences: Open User Settings (JSON)`**.
 4. Adicione as configurações desejadas dentro das chaves `{ ... }`.
 
-```bash
+```json
 {
     "autoProfileSwitcher.mapping": [
         {
@@ -55,18 +55,19 @@ Caso queira que a extensão seja trocada automaticamente à depender do tipo de 
             ]
         },
         {
-            "profile": "Nome_outro_Perfil",
+            "profile": "Nome_Outro_Perfil",
             "extensions": [
-                "extensão_sem_ponto1",
-                "extensão_semPonto2"
+                "extensao_sem_ponto1",
+                "extensao_sem_ponto2"
             ]
         }
+    ]
 }
 ```
 
-No **Perfil Padrão**, insira esse código para realizar, ou não, a troca ao alternar entre arquivos e pastas
+No **Perfil Padrão**, insira esse código para permitir que a troca funcione mesmo dentro de pastas/workspaces abertos:
 
-```bash
+```json
 {
   "autoProfileSwitcher.disableForWorkspace": false
 }
