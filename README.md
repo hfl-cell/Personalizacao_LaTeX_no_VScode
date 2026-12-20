@@ -6,6 +6,6 @@ O LaTeX é uma das melhores opções para escrever documentos com equações, gr
 
 # SUMÁRIO
 <p align="left">
-  <a href="Sessoes/README.instalacao.md" > Instalação e Personalizações </a>
+  <a href="Sessoes/README.instalacao.md" > 1.0 Instalação e Personalizações </a>
   
-  <a href="Sessoes/README.LTeX.md" > Corretor Ortográfico </a>
+  <a href="Sessoes/README.LTeX.md" > 2.0 Corretor Ortográfico </a>
