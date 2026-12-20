@@ -18,8 +18,56 @@ Podem ser instaladas diretamente pela aba de Extensões (`Ctrl + Shift + X`) no 
 🎞️ Segue um **[Tutorial de instalação](https://www.youtube.com/watch?v=4lyHIQl4VM8&list=WL&index=4)**
 
 > **Nota:** Após instalar o MiKTeX e o Strawberry Perl, **reinicie o VS Code** antes de tentar compilar seu primeiro projeto para que o editor reconheça os novos programas no sistema.
->
 
-# Criação de Perfil (Opcional)
 
-Caso o programa também seja usado para escrever outras linguagens, é recomendável criar perfiz deferentes para cada uma. Caso contrário, o programa carregará todas as extensões e interpretadores, aumentando 
+# Criação de Perfil (Recomendável)
+
+Caso o programa também seja usado para escrever outras linguagens, é recomendável criar perfiz deferentes para cada uma. Caso contrário, carregará todas as extensões e interpretadores, aumentando o consumo de memória e processamento.
+
+1. Clique no **ícone de engrenagem** no canto inferior esquerdo.
+2. Vá em Perfis > Perfis.
+3. Clique em Novo Perfil: dê o nome de "LaTeX" e clique em `CRIAR PERFIL`.
+4. Com o perfil ativo (o ícone da engrenagem mostrará um selo com o nome), abra a aba de Extensões (Ctrl + Shift + X) e instale as extensões anteriores.
+
+> NOTA: a partir desse momento, todas as personalizações e extensões devem ser feitas com esse perfil ativo.
+
+Caso queira trocar de perfil, basta repetir o caminho: engrenagem > Perfis > Perfil desejado (Ex. LaTeX)
+
+### Alternar os perfiz automaticamente
+
+Caso queira que a extensão seja trocada automaticamente à depender do tipo de arquivo aberto:
+
+1. Baixe a extensão **[Automatic Profale Switcher](https://marketplace.visualstudio.com/items?itemName=crendking.auto-profile-switcher)** em todos os perfis.
+2. Para todos os perfiz existentes, abra a paleta de comandos com `Ctrl + Shift + P`.
+3.  Digite e selecione **`Preferences: Open User Settings (JSON)`**.
+4. Adicione as configurações desejadas dentro das chaves `{ ... }`.
+
+```bash
+{
+    "autoProfileSwitcher.mapping": [
+        {
+            "profile": "LaTeX",
+            "extensions": [
+                "tex",
+                "bib",
+                "cls",
+                "sty"
+            ]
+        },
+        {
+            "profile": "Nome_outro_Perfil",
+            "extensions": [
+                "extensão_sem_ponto1",
+                "extensão_semPonto2"
+            ]
+        }
+}
+```
+
+No **Perfil Padrão**, insira esse código para realizar, ou não, a troca ao alternar entre arquivos e pastas
+
+```bash
+{
+  "autoProfileSwitcher.disableForWorkspace": false
+}
+```
