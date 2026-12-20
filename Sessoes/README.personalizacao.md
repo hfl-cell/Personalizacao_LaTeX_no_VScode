@@ -9,6 +9,10 @@ A primeira etapa, após **[instalar o VS Code ](https://code.visualstudio.com/do
     
 * **[Strawberry Perl](https://strawberryperl.com):** Interpretador da linguagem Perl indispensável no Windows para executar o `latexmk` (o script de automação usado pelo VS Code para compilar o PDF). No macOS e na maioria das distribuições Linux, o Perl já vem pré-instalado, tornando este programa desnecessário.
 
+# Criação de Perfil (Opcional)
+
+Caso o programa também seja usado para escrever outras linguagens
+
 ### Extensões do VS Code
 Podem ser instaladas diretamente pela aba de Extensões (`Ctrl + Shift + X`) no próprio aplicativo:
   * **[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)**: extensão principal e obrigatória para compilar, visualizar os documentos, bem como usar auto-completar e navegação-cruzada.
@@ -344,4 +348,15 @@ Em seguida, um comando tem que especificar o templete do código LaTeX que organ
 
 ### Atalho (Opicional)
 
-Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens, abra as configurações de atalho (`Ctrl+K+S`)
+Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens, abra as configurações de atalho (`Ctrl+K+S`) e insira:
+
+```json
+[
+    {
+    "key": "ctrl+v",
+    "command": "latex-utilities.formattedPaste",
+    "when": "editorTextFocus && !editorReadonly && editorLangId == 'latex'"
+    }
+]
+```
+
