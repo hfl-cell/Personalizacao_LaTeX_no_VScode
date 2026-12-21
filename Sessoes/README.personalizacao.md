@@ -321,7 +321,11 @@ Em seguida, um comando tem que especificar o templete do código LaTeX que organ
 
 ### Atalho (Opicional)
 
-Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens, abra as configurações de atalho (`Ctrl+K+S`) e insira:
+Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens: 
+
+1. Abra as configurações de atalho (`Ctrl+K+S`).
+2. Clique no *"Atalhos de Teclado JSON"* (primeiro ícone na parte superior direita: uma folha de papel com uma seta).
+3. Insira:
 
 ```json
 [
