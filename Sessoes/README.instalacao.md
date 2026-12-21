@@ -17,7 +17,8 @@ Podem ser instaladas diretamente pela aba de Extensões (`Ctrl + Shift + X`) no 
       
 🎞️ Segue um **[Tutorial de instalação](https://www.youtube.com/watch?v=4lyHIQl4VM8&list=WL&index=4)**
 
-> **Nota:** Após instalar o MiKTeX e o Strawberry Perl, **reinicie o VS Code** antes de tentar compilar seu primeiro projeto para que o editor reconheça os novos programas no sistema.
+>[!NOTE]
+> Após instalar o MiKTeX e o Strawberry Perl, **reinicie o VS Code** antes de tentar compilar seu primeiro projeto para que o editor reconheça os novos programas no sistema.
 
 
 # Criação de Perfil (Recomendável)
@@ -29,7 +30,8 @@ Caso o programa também seja usado para escrever outras linguagens, é recomend�
 3. Clique em Novo Perfil: dê o nome de "LaTeX" e clique em `CRIAR PERFIL`.
 4. Com o perfil ativo (o ícone da engrenagem mostrará um selo com o nome), abra a aba de Extensões (Ctrl + Shift + X) e instale as extensões anteriores.
 
-> NOTA: a partir desse momento, todas as personalizações e extensões devem ser feitas com esse perfil ativo.
+>[!NOTE]
+> A partir desse momento, todas as personalizações e extensões devem ser feitas com esse perfil ativo.
 
 Caso queira trocar de perfil, basta repetir o caminho: engrenagem > Perfis > Perfil desejado (Ex. LaTeX)
 
