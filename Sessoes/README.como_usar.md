@@ -6,4 +6,5 @@ Nessa etapa, forcara-se em detalhar atalhos, ferramentas e recursos nativos do p
 
 Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Overleaf](https://pt.overleaf.com/learn/latex/Learn_LaTeX_in_30_minutes)** junto ao artigo **["Equações no LaTeX"](https://doutoranathalia.com.br/blog/como-escrever-equacoes-no-latex/)**
 
-> Além disso, este material disponibiliza manuais rápidos detalhando os *[pacotes]()* e estruturas básicas(
+> [!TIP]
+> Este material disponibiliza manuais rápidos detalhando os **[pacotes e estruturas básicas](Manuais_LaTeX)**
