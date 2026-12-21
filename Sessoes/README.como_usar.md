@@ -9,7 +9,33 @@ Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Ove
 > [!TIP]
 > Este material disponibiliza manuais rápidos detalhando os **[pacotes e estruturas básicas](Manuais_LaTeX)**
 
-# Atalhos
+## Funções úteis
+
+### Modo Sem Distrações
+
+Usando o comando `Ctrl` + `K` depois `Z` o programa entrará em tela cheia dividida entre o código e o compilado. Auxiliano na concentração. Para sair desse modo, basta apertar `Exc` duas vezes
+
+### Histórico
+
+No ambiente "Explorador" (`Ctrl` + `Shift` + `E`), sessão embaixo da arvore de projeto há uma linha do tempo com as alterções, facilitando reverter alterações.
+
+### `Ctrl` + `F2`| `Cmd` + `F2` 
+
+Comando para **Editar todas as Ocorrências**: permite editar, simultaneamente, todas as ocorrências do texto selecionado. Extremamente útil para trocar todas as \ref{} ou nome de uma imagem/equação.
+
+### Contador de Palavras e Caracteres (exigência de revistas/editais)
+
+Pressione `Ctrl` + `Shift` + `P` e digite "LaTeX Workshop: Count words". O total de palavras, cabeçalhos e equações aparecerá na barra inferior do VS Code.
+
+### Pré-visualização Instantânea de Equações e TikZ
+
+Ao passar o cursor sobre o código de uma imagem, gráfico ou equação, automaticamente o elemento é mostrado num Pop-Up.
+
+### 
+5. Dobrar (Recolher) Seções Longas (Code Folding) 
+
+
+## Atalhos
 
 ### Atalhos Padrão: Nativos do VS Code
 
@@ -18,7 +44,6 @@ Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Ove
 | **Abrir Arquivo Rápido** | `Ctrl` + `P` | `Cmd` + `P` | Busca e abre qualquer arquivo do projeto pelo nome. |
 | **Abrir Pasta** | `Ctrl` + `K` + `O` | `Cmd` + `O` | Abre uma pasta ou diretório de projeto inteiro. |
 | **Selecionar Tudo** | `Ctrl` + `A` | `Cmd` + `A` | Seleciona todo o conteúdo do arquivo atual. |
-| **Editar todas as Ocorrências**|  `Ctrl` + `F2`| `Cmd` + `F2` | Permite editar, simultaneamente, todas as ocorrências do texto selecionado|
 | **Selecionar Próxima Ocorrência** | `Ctrl` + `D` | `Cmd` + `D` | Seleciona a palavra atual e, a cada toque, adiciona a próxima igual (edição múltipla). |
 | **Selecionar Todas Ocorrências** | `Ctrl` + `Shift` + `L` | `Cmd` + `Shift` + `L` | Seleciona todas as ocorrências iguais no arquivo de uma só vez. |
 | **Pular para o Próximo (Ir para Linha)** | `Ctrl` + `G` | `Ctrl` + `G` | Pula diretamente para o número da linha digitada. |
@@ -95,4 +120,5 @@ Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Ove
 | `Ctrl` + `Alt` +  `J` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **PDF** exatamente onde o cursor está no **código**|
 | `Ctrl` + `Click` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **código** exatamente onde o cursor está no **PDF** |
 
-
+> [!TIP]
+> Caso queira modificar algum atalho, basta clicar em `Ctrl` + `K` + `S` e editar os atalhos
