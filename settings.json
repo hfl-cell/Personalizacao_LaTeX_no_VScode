@@ -148,18 +148,6 @@
             "env": {}
         },
         {
-            "name": "pdflatex-rapido",
-            "command": "pdflatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-output-directory=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
             "name": "xelatex",
             "command": "xelatex",
             "args": [
@@ -192,7 +180,7 @@
         {
             "name": "2. Compilacao Rapida (1x)",
             "tools": [
-                "pdflatex-rapido",
+                "pdflatex",
                 "copiar-pdf"
             ]
         },
