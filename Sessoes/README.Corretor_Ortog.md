@@ -4,7 +4,7 @@ Para contribuir com o processo de escrita, é conveniente um revisor ortográfic
 
 ## LTeX+
 
-Essa é uma extensão do próprio aplicativo, podendo rodar off-line e sem exigir grande poder computacional, excelente para capturar erros rápidos de ortografia e concordância. Por isso, sendo um bom complemento ao anterior.
+Essa é uma extensão do próprio aplicativo, podendo rodar off-line e sem exigir grande poder computacional, excelente para capturar erros rápidos de ortografia e concordância.
 
 ### Instalação
 ---
