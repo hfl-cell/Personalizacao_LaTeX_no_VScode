@@ -1,0 +1,123 @@
+====================================================================
+TABELAS EM LATEX
+====================================================================
+
+1. PACOTES NECESSÁRIOS (Colocar no preâmbulo, antes de \begin{document})
+\usepackage{booktabs}     % Linhas profissionais (\toprule, \midrule, \bottomrule)
+\usepackage{float}        % Permite fixar a tabela no local exato com [H]
+\usepackage{tabularx}     % Tabelas com largura total da página e coluna flexível (X)
+\usepackage{array}        % Novos alinhamentos verticais (m{...}, b{...})
+\usepackage{multirow}     % Mesclar células verticalmente (\multirow)
+\usepackage[table]{xcolor}%Colorir linhas e células (\rowcolors, \cellcolor)
+
+--------------------------------------------------------------------
+2. ESTRUTURA BÁSICA DE UMA TABELA
+--------------------------------------------------------------------
+\begin{table}[posição]       %   Ambiente flutuante (H = aqui, h = aprox., t = topo, b = base)
+    \centering               %   Centraliza a tabela na página
+    \caption{Título}         %   Legenda (coloque acima da tabular por padrão ABNT)
+    \label{tab:identificador}%   Rótulo para citar no texto com \ref{tab:identificador}
+    
+    \begin{tabular}{colunas} %   Define o alinhamento e largura das colunas
+       --- Conteúdo separado por '&' e linhas quebradas com '\\' ---
+    \end{tabular}
+\end{table}
+
+--------------------------------------------------------------------
+3. ESPECIFICADORES DE COLUNAS (Vão dentro de {colunas})
+--------------------------------------------------------------------
+l           % Alinhado à esquerda (left), largura automática.
+c           % Centralizado (center), largura automática.
+r           % Alinhado à direita (right), largura automática.
+p{largura}  % Parágrafo com quebra de linha, alinhado pelo TOPO (ex: p{5cm} ou p{0.45\linewidth}).
+m{largura}  % Parágrafo alinhado pelo MEIO vertical (requer pacote array).
+b{largura}  % Parágrafo alinhado pela BASE vertical (requer pacote array).
+X           % Coluna flexível que preenche a largura restante (requer \begin{tabularx}{\textwidth}{...}).
+|           % Desenha uma linha vertical entre colunas (ex: |l|c|r|).
+@{texto}    % Substitui o espaço entre colunas por um texto/símbolo (ex: @{ - } ou @{} para remover margem).
+
+--------------------------------------------------------------------
+4. LINHAS HORIZONTAIS E ESPAÇAMENTO
+--------------------------------------------------------------------
+\toprule            % Linha superior grossa (requer booktabs).
+\midrule            % Linha intermediária fina para separar cabeçalho (requer booktabs).
+\bottomrule         % Linha inferior grossa (requer booktabs).
+\cmidrule(lr){2-4}  % Linha parcial da coluna 2 até a 4; (lr) recorta as pontas (requer booktabs).
+\hline              % Linha horizontal simples de ponta a ponta (nativo, estilo grade).
+\cline{2-4}         % Linha horizontal simples parcial da coluna 2 até a 4 (nativo).
+\addlinespace[4pt]  % Adiciona espaço vertical extra entre duas linhas (requer booktabs).
+
+--------------------------------------------------------------------
+5. MESCLAGEM DE CÉLULAS E CORES
+--------------------------------------------------------------------
+\multicolumn{num_cols}{alinhamento}{texto} % Mescla colunas na horizontal.
+\multirow{num_linhas}{largura}{texto}     % Mescla linhas na vertical (use * na largura para auto; requer multirow).
+\rowcolors{linha_inicio}{cor_par}{cor_impar} % Tabela zebrada (colocar antes de \begin{tabular}; requer xcolor).
+\cellcolor{cor}     % Pinta apenas uma célula específica (requer xcolor).
+
+--------------------------------------------------------------------
+6. LEGANDA, NOTAS DE RODAPÉ E CAPÍTULOS
+--------------------------------------------------------------------
+\caption{Texto}           % Legenda numerada automaticamente (ex: Tabela 1: Texto).
+\caption*{Texto}          % Legenda sem numeração (requer pacote caption).
+\footnotesize Fonte: ...  % Colocado logo após \end{tabular} para indicar a fonte dos dados.
+\listoftables             % Gera a Lista de Tabelas automática no início do documento.
+\chapter{Nome}            % Cria um novo capítulo (apenas classes report/book). Reinicia a numeração das tabelas (ex: Tabela 1.1).
+\section{Nome}            % Cria uma seção (classes article/report/book).
+
+--------------------------------------------------------------------
+7. SITES QUE CONVERTEM TABELAS EXCEL -> LaTeX
+--------------------------------------------------------------------
+\url{https://www.tablesgenerator.com/}
+\url{https://ctan.org/pkg/excel2latex}
+
+====================================================================
+FIGURAS, SUBFIGURAS, ALINHAMENTO E IGUALAÇÃO DE TAMANHO (FOCO)
+====================================================================
+Pacotes necessários: \usepackage{graphicx}, \usepackage{float}, \usepackage{subcaption}
+
+--- Figura Simples ---
+\begin{figure}[H]                      [H] fixa aqui; [htbp] deixa o LaTeX escolher
+    \centering                         Centraliza a imagem
+    \includegraphics[width=0.7\linewidth]{caminho/imagem.png}
+    \caption{Legenda principal}        Legenda abaixo da imagem (padrão ABNT: acima)
+    \label{fig:principal}              Rótulo para citar com \ref{fig:principal}
+\end{figure}
+
+--- Opções de Redimensionamento (\includegraphics[opções]{arquivo}) ---
+width=0.5\linewidth   % Define largura proporcional ao espaço atual da página 0.5\linewidth
+\textwidth            % Define segundo tamanho do texto
+height=5cm            % Define altura fixa (mantém proporção se usado sozinho)
+scale=0.8             % Escala percentual (80do tamanho original)
+angle=90              % Rotaciona a imagem em graus
+trim=esq baixo dir cima, clip % Recorta bordas da imagem (ex: trim=1cm 0cm 1cm 0cm, clip)
+keepaspectratio       % Garante que a imagem não distorça ao usar width e height juntos
+
+--- Subfiguras Lado a Lado (Alinhadas e com Mesmo Tamanho) ---
+DICA DE OURO: Para igualar o tamanho de imagens com proporções diferentes,
+fixe a ALTURA (height=4cm) em todas, em vez da largura.
+\begin{figure}[H]
+    \centering
+   --- Subfigura A ---
+    \begin{subfigure}[b]{0.48\linewidth} [b] alinha pela base; [t] pelo topo; [c] pelo centro
+        \centering
+        \includegraphics[height=4.5cm, width=\linewidth, keepaspectratio]{img1.png}
+        \caption*{Legenda da subfigura A}
+        \label{fig:sub_a}
+    \end{subfigure}
+    \hfill Empurra as subfiguras para as extremidades, criando espaço igual entre elas
+   --- Subfigura B ---
+    \begin{subfigure}[b]{0.48\linewidth}
+        \centering
+        \includegraphics[height=4.5cm, width=\linewidth, keepaspectratio]{img2.png}
+        \caption*{Legenda da subfigura B}
+        \label{fig:sub_b}
+    \end{subfigure}
+    
+    \caption{Legenda geral do conjunto}
+    \label{fig:conjunto}
+\end{figure}
+NOTA SOBRE SUBFIGURAS:
+- Para colocar 3 lado a lado: use {0.31\linewidth} em cada uma e \hfill entre elas.
+- Para quebrar linha e fazer grade 2x2: deixe uma linha em branco (ou use \\) após a 2ª subfigura.
+- \ref{fig:sub_a} retorna "1a"; \subref{fig:sub_a} retorna "(a)".

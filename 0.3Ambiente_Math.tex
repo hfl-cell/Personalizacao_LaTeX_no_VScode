@@ -1,0 +1,80 @@
+=========================================================================
+LISTAS: ENUMERATE, ITEMIZE E DESCRIPTION
+=========================================================================
+Pacote recomendado: \usepackage{enumitem}
+
+--- Lista Numerada (enumerate) ---
+\begin{enumerate}[label=\arabic*)] Opções de label: \arabic* (1), \alph* (a), \Roman* (I)
+    \item Primeiro item
+    \item Segundo item
+\end{enumerate}
+
+--- Lista com Marcadores (itemize) ---
+\begin{itemize}[label=$\bullet$]    Opções: $\bullet$, --, $\rightarrow$, $\checkmark$
+    \item Tópico um
+    \item Tópico dois
+\end{itemize}
+
+--- Lista de Definições (description) ---
+\begin{description}
+    \item[Termo 1:] Explicação detalhada do termo em negrito.
+    \item[Termo 2:] Outra definição importante.
+\end{description}
+DICA (enumitem): Use [noitemsep, topsep=0pt] para remover espaços verticais extras nas listas.
+
+=========================================================================
+EQUAÇÕES, GATHER E ALINHAMENTO DE CASAS (AMSMATH)
+=========================================================================
+Pacotes necessários: \usepackage{amsmath, amssymb, amsfonts}, \usepackage{siunitx}
+
+--- Equação Simples Numerada (equation) ---
+\begin{equation}
+    E = m \cdot c^2 \label{eq:einstein} Cite no texto com \eqref{eq:einstein} -> (1)
+\end{equation}
+Use \begin{equation*} ... \end{equation*} para equação centralizada SEM número.
+Use $ ... $ para matemática na mesma linha do texto (inline).
+
+--- Múltiplas Equações Centralizadas (gather) ---
+\begin{gather}
+    x + y = 10 \\
+    2x - y = 5 \nonumber \nonumber omite o número apenas desta linha
+\end{gather}
+
+--- Sistemas e Funções Definidas por Partes (cases e dcases) ---
+Requer \usepackage{amsmath} (para 'cases') e \usepackage{mathtools} (para 'dcases')
+\begin{equation}
+    f(x) = 
+    \begin{cases}
+        x^2 + 1, & \text{se } x \geq 0 \\   '&' alinha as condições à direita
+        -x,      & \text{se } x < 0
+    \end{cases}
+\end{equation}
+DICA: Use \begin{dcases} ... \end{dcases} (pacote mathtools) se houver frações 
+(\frac) ou integrais dentro das linhas, evitando que fiquem espremidas.
+
+
+--- Alinhamento de Equações e Casas/Sinais (align) ---
+O símbolo '&' define o ponto exato de alinhamento vertical entre as linhas.
+\begin{align}
+    f(x) &= x^2 + 2x + 1 \\          Alinha pelo sinal de '='
+         &= (x + 1)^2
+\end{align}
+
+--- Alinhamento de Casas Decimais em Equações/Tabelas (siunitx) ---
+No preâmbulo: \sisetup{output-decimal-marker = {,}} Usa vírgula padrão BR
+No texto/equação: \num{12.345} -> 12,345 | \SI{9.81}{\meter\per\second\squared} -> 9,81 m/s²
+Em tabelas: use a coluna 'S' (ex: \begin{tabular}{S S}) para alinhar pela vírgula.
+
+--- Comandos Matemáticos Fundamentais ---
+\frac{num}{den}      -> Fração (use \dfrac para tamanho grande dentro de texto)
+\sqrt[n]{x}          -> Raiz n-ésima (sem [n] faz raiz quadrada)
+x^{expoente}         -> Potência / sobrescrito
+x_{indice}           -> Índice / subscrito
+\sum_{i=1}^{n}       -> Somatório de i=1 até n
+\int_{a}^{b} f(x)\,dx -> Integral definida de a até b
+\lim_{x \to \infty}  -> Limite com x tendendo ao infinito
+\left( ... \right)   -> Parênteses que crescem conforme o conteúdo (vale para [, \{, |)
+\text{texto}         -> Escreve texto normal dentro do modo matemático
+\cdot  | \times      -> Multiplicação (ponto | cruz)
+\approx | \neq | \leq | \geq -> Aproximado | Diferente | Menor ou igual | Maior ou igual
+\alpha, \beta, \theta, \Delta, \Omega, \pi -> Letras gregas (minúsculas e maiúsculas)

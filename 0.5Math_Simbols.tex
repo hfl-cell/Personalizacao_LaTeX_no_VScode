@@ -1,0 +1,85 @@
+ =========================================================================
+ UNIDADES DE MEDIDA E NOTAÇÃO TÉCNICA (PACOTE SIUNITX) -> DESTAQUE
+ =========================================================================
+ Pacote necessário: \usepackage{siunitx}
+ Configuração recomendada no preâmbulo (padrão brasileiro com vírgula):
+ \sisetup{
+     output-decimal-marker = {,},       Usa vírgula como separador decimal
+     inter-unit-product = \ensuremath{{}\cdot{}},  Ponto entre unidades (ex: N·m)
+     per-mode = symbol                  Usa barra para divisão (ex: m/s) ou 'power' (m s⁻¹)
+ }
+
+ --- Comandos Principais de Unidades ---
+ \num{12345.67}                      -> Formata números (12 345,67)
+ \num{1.5e-4}                        -> Notação científica (1,5 × 10⁻⁴)
+ \unit{\kilogram\meter\per\second\squared} -> Apenas a unidade (kg·m/s²)
+ \qty{9.81}{\meter\per\second\squared}     -> Valor + unidade com espaço correto (9,81 m/s²)
+   (Nota: em versões antigas do siunitx, usa-se \si{...} e \SI{valor}{unidade})
+ \qtyrange{10}{20}{\celsius}         -> Intervalo de valores (10 °C a 20 °C)
+ \qtylist{2;4;6}{\milli\meter}       -> Lista de valores (2 mm, 4 mm e 6 mm)
+ \ang{45.5}                          -> Ângulos em graus (45,5°) ou \ang{30;15;10} (30°15'10")
+
+ --- Prefixos e Unidades Comuns do SI ---
+ Prefixos: \nano (n), \micro (µ), \milli (m), \centi (c), \kilo (k), \mega (M), \giga (G)
+ Base:     \meter (m), \gram (g), \second (s), \ampere (A), \kelvin (K), \mole (mol)
+ Derivadas:\newton (N), \pascal (Pa), \joule (J), \watt (W), \volt (V), \ohm (\Omega), \hertz (Hz)
+ Especiais:\celsius (°C), \percent (), \liter (L), \bar (bar), \electronvolt (eV)
+ Potências:\square\meter (m²), \cubic\centi\meter (cm³), \per\second (s⁻¹)
+
+ =========================================================================
+ COMANDOS MATEMÁTICOS, LÓGICOS E DE NORMAS TÉCNICAS
+ =========================================================================
+ Pacotes necessários: \usepackage{amsmath, amssymb, amsfonts, gensymb}
+
+ --- Operações, Cálculo e Álgebra ---
+ \frac{num}{den}        -> Fração (use \dfrac para tamanho grande dentro de texto)
+ \sqrt[n]{x}            -> Raiz n-ésima (sem [n] faz raiz quadrada)
+ x^{expoente}           -> Potência / sobrescrito
+ x_{indice}             -> Índice / subscrito (use x_{\text{máx}} para texto no índice)
+ \sum_{i=1}^{n}         -> Somatório de i=1 até n
+ \prod_{i=1}^{n}        -> Produtório de i=1 até n
+ \int_{a}^{b} f(x)\,dx  -> Integral definida (\iint dupla, \iiint tripla, \oint fechada)
+ \lim_{x \to \infty}    -> Limite com x tendendo ao infinito
+ \partial               -> Derivada parcial (∂)
+ \nabla                 -> Gradiente / Nabla (∇)
+ \left( ... \right)     -> Delimitadores autoajustáveis: vale para ( ), [ ], \{ \}, | |
+ \text{texto}           -> Escreve texto normal dentro do modo matemático
+ \mathrm{d}x            -> Diferencial com 'd' reto (padrão ISO/ABNT para variáveis e unidades)
+
+ --- Relações, Comparações e Operadores ---
+ \cdot  | \times        -> Multiplicação escalar (·) | vetorial ou dimensional (×)
+ \pm    | \mp           -> Mais ou menos (±) | Menos ou mais (∓) — essencial para tolerâncias
+ \approx | \simeq | \equiv -> Aproximado (≈) | Assintoticamente igual (≃) | Idêntico/Definido (≡)
+ \neq   | \propto       -> Diferente (≠) | Proporcional a (∝)
+ \leq   | \geq          -> Menor ou igual (≤) | Maior ou igual (≥)
+ \ll    | \gg           -> Muito menor (≪) | Muito maior (≫)
+
+ --- Lógica, Conjuntos e Demonstrações ---
+ \therefore             -> Portanto (∴) [requer amssymb]
+ \because               -> Pois / Porque (∵) [requer amssymb]
+ \implies (\Rightarrow) -> Implica / Logo (⟹)
+ \iff (\Leftrightarrow) -> Se e somente se (⟺)
+ \forall | \exists      -> Para todo (∀) | Existe (∃) (use \nexists para não existe)
+ \in | \notin           -> Pertence (∈) | Não pertence (∉)
+ \subset | \subseteq    -> Subconjunto próprio (⊂) | Subconjunto (⊆)
+ \cup | \cap | \emptyset -> União (∪) | Interseção (∩) | Conjunto vazio (∅)
+ \mathbb{R}, \mathbb{N}, \mathbb{Z}, \mathbb{C} -> Conjuntos numéricos (Reais, Naturais, etc.)
+
+ --- Símbolos de Normas Técnicas, Engenharia e Metrologia ---
+ \varnothing  | \diameter -> Diâmetro (⌀) [amssymb / wasysym]
+ \degree  | ^\circ        -> Grau (°) [gensymb]
+ \ohm     | \Omega        -> Ohm (Ω) [gensymb / padrão]
+ \micro   | \mu           -> Micro (µ) [gensymb / padrão]
+ \perthousand             -> Por mil (‰) [gensymb / textcomp]
+ \angle   | \measuredangle -> Ângulo (∠) | Ângulo medido (∡)
+ \perp    | \parallel     -> Perpendicular (⊥) | Paralelo (∥)
+ \sim                     -> Semelhante / Ordem de grandeza / Corrente alternada (~)
+ \vec{v}  | \mathbf{v}    -> Vetor com seta (v⃗) | Vetor em negrito (v - padrão ISO)
+ \hat{u}  | \bar{x}       -> Versor/estimador (û) | Média amostral (x̄)
+ \Delta   | \delta        -> Variação macroscópica (Δ) | Variação infinitesimal/deflexão (δ)
+
+ --- Alfabeto Grego Mais Usado ---
+ Minúsculas: \alpha, \beta, \gamma, \delta, \epsilon (\varepsilon), \zeta, \eta, \theta (\vartheta),
+             \lambda, \mu, \nu, \xi, \pi, \rho (\varrho), \sigma, \tau, \phi (\varphi), \chi, \psi, \omega
+ Maiúsculas: \Gamma, \Delta, \Theta, \Lambda, \Xi, \Pi, \Sigma, \Phi, \Psi, \Omega
+

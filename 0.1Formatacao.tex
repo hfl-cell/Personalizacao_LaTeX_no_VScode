@@ -1,0 +1,70 @@
+=========================================================================
+1. ESTRUTURA DO DOCUMENTO, SUMÁRIO E NOTAS DE RODAPÉ
+=========================================================================
+\documentclass[12pt, a4paper]{report} Classes: article (sem \chapter), report, book, abntex2
+
+% --- Hierarquia de Seções % ---
+\part{Nome}          % Parte (apenas book/report)
+\chapter{Nome}       % Capítulo (apenas book/report; inicia nova página)
+\section{Nome}       % Seção (1.)
+\subsection{Nome}    % Subseção (1.1.)
+\subsubsection{Nome} % Subsubseção (1.1.1.)
+\section*{Nome}      % Seção SEM numeração e fora do sumário
+\addcontentsline{toc}{section}{Nome}% Adiciona manualmente seção sem número ao sumário
+
+% --- Sumário, Listas e Notas % ---
+\tableofcontents     % Gera o Sumário automático
+\listoffigures       % Gera a Lista de Figuras automática
+\listoftables        % Gera a Lista de Tabelas automática
+\footnote{Texto}     % Cria nota de rodapé numerada no pé da página atual
+\newpage             % Quebra de página forçada
+\clearpage           % Quebra de página e descarrega todas as figuras/tabelas pendentes
+
+=========================================================================
+2. FORMATAÇÃO: COR, TAMANHO, ALINHAMENTO E SÍMBOLOS ESPECIAIS
+=========================================================================
+Pacote necessário: \usepackage{xcolor}
+
+% --- Estilo de Fonte % ---
+\textbf{texto}      % Negrito (bold)
+\textit{texto}      % Itálico (italic)
+\underline{texto}   % Sublinhado
+\texttt{texto}      % Fonte monoespaçada (estilo código)
+\textsc{texto}      % Versalete (SMALL CAPS)
+
+% --- Links % ---
+\href{url}{texto}   % Para links ocultos em texto
+\url{url}           % Exibe o Link diretamente
+
+% --- Tamanhos de Fonte (Do menor para o maior) % ---
+{\tiny texto} | {\scriptsize texto} | {\footnotesize texto} | {\small texto}
+{\normalsize texto} (padrão)
+{\large texto} | {\Large texto} | {\LARGE texto} | {\huge texto} | {\Huge texto}
+
+% --- Cores (xcolor) % ---
+\textcolor{red}{texto}            % Muda a cor do texto (red, blue, green, gray, black, orange)
+\colorbox{yellow}{texto}          % Marca-texto (fundo colorido em linha única)
+\definecolor{minhacor}{HTML}{1A5276}% Cria cor personalizada via código Hexadecimal
+
+% --- Alinhamento de Parágrafos % ---
+\begin{center} ... \end{center}        % Centralizado
+\begin{flushleft} ... \end{flushleft}  % Alinhado à esquerda
+\begin{flushright} ... \end{flushright}% Alinhado à direita
+(Padrão do LaTeX já é justificado)
+
+% --- Símbolos Especiais (Caracteres Reservados) % ---
+Para imprimir caracteres que são comandos no LaTeX, use a barra invertida antes:
+\% Porcentagem (          \$ % Cifrão ($)             \& % E comercial (&)
+\# % Cerquilha (#)            \_ % Sublinhado (_)          \{ e \}% Chaves ({ e })
+\textbackslash% Barra invertida (\)
+% --- Aspas e Travessões % ---
+``texto''% Aspas duplas corretas (duas crases na abertura, dois apóstrofos no fechamento)
+--       % Meia-risca (intervalos numéricos: 10--20)
+% ---      % Travessão (diálogos e pausas)
+
+=========================================================================
+3. CAIXAS DE TEXTO (SIMPLES E COM COR DE FUNDO)
+=========================================================================
+Pacote recomendado: \usepackage[most]{tcolorbox} Cria caixas modernas e profissionais
+
+% --- Caixa Simples Nativa (Sem pacotes, apenas 1 linha) % ---

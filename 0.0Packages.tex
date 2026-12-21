@@ -1,0 +1,96 @@
+% %&preambulo <-Para usar o mylatexformat
+
+% =========================================================================
+% IDIOMA E CODIFICAÇÃO
+% =========================================================================
+\usepackage[brazil]{babel}      % Traduz termos automáticos (Figura, Tabela, Sumário) e regras de hifenização para o português
+\usepackage[utf8]{inputenc}     % Permite digitar acentos (ç, ã, é) diretamente no código
+
+% =========================================================================
+% FORMATAÇÃO DE PÁGINA E ESTRUTURA
+% =========================================================================
+\usepackage[left=30mm, right=20mm, top=30mm, bottom=20mm]{geometry} % Define as margens (padrão ABNT: 3cm sup/esq, 2cm inf/dir)
+\usepackage[toc,page, title, titletoc]{appendix} % Formata seções de Apêndices e os inclui no sumário
+
+% =========================================================================
+% TABELAS
+% =========================================================================
+\usepackage{booktabs}           % Cria linhas horizontais profissionais (\toprule, \midrule, \bottomrule)
+%\usepackage{multicol}           % Permite dividir o texto em múltiplas colunas
+\usepackage{multirow}           % Permite mesclar células verticalmente em tabelas
+\usepackage{tabularx}           % Permite usar X na dimenção das células
+
+% =========================================================================
+% FIGURAS E GRÁFICOS
+% =========================================================================
+\usepackage{graphicx}           % Essencial para inserir imagens (\includegraphics)
+\counterwithin{figure}{section} % Aplica lengendas de figuras no formato Numero sessão:imagem
+\usepackage{adjustbox}          % Permite redimensionar, cortar ou alinhar caixas e tabelas grandes
+\usepackage{caption}            % Personaliza legendas de figuras e tabelas
+\usepackage{hyphenat}           % Controla onde palavras podem ou não ser quebradas com hífen
+\usepackage{subcaption}         % Permite criar subfiguras (ex: Figura 1a, Figura 1b) com legendas próprias
+\usepackage{float}              % Adiciona o modificador [H] para travar imagens exatamente onde foram escritas
+% \usepackage{pgfplots}           % Cria gráficos matemáticos/científicos vetoriais diretamente via código
+%\pgfplotsset{compat=1.16}       % Define a versão de compatibilidade do pgfplots (atual hoje é 1.18+)
+
+% =========================================================================
+% CORES E DESTAQUES
+% =========================================================================
+% \usepackage{xcolor}             % Habilita uso de cores no texto, tabelas e bordas
+% \usepackage{tcolorbox}          % Cria caixas de texto coloridas e estilizadas (ótimo para avisos ou fórmulas)
+%\usepackage{soul}               % Permite sublinhar, riscar ou marcar texto com marca-texto (\hl)
+% \sethlcolor{yellow}             % Define amarelo como a cor padrão do marca-texto do pacote soul
+
+% =========================================================================
+% MATEMÁTICA, FÍSICA E UNIDADES
+% =========================================================================
+\usepackage{mathtools}          % Extensão moderna do amsmath com ferramentas extras para equações
+\usepackage{amssymb}            % Adiciona centenas de símbolos matemáticos (como o \varnothing para diâmetro)
+\usepackage{amsfonts}           % Fontes matemáticas extras (conjuntos R, N, Z, etc.)
+\newtheorem{theorem}{Teorema}   % Cria um ambiente numerado para escrever "Teorema 1, Teorema 2..."
+\usepackage{array}              % Melhora a formatação de colunas em tabelas (alinhamento vertical e largura fixa)
+\usepackage{amsmath}            % Pacote base essencial para equações avançadas e matrizes
+\usepackage{siunitx}            % Formata unidades do Sistema Internacional corretamente (ex: \SI{15}{\milli\meter})
+\usepackage{tikz}               % Simbologia Técnica
+
+% =========================================================================
+% FONTES E CITAÇÕES
+% =========================================================================
+% \usepackage{lmodern}            % Carrega a fonte Latin Modern (versão vetorial mais nítida da fonte padrão do LaTeX)
+\usepackage[T1]{fontenc}        % Melhora a acentuação no PDF final (evita que palavras com acento quebrem ao copiar do PDF)
+\usepackage{quoting}            % Formata citações diretas longas (recuo de 4cm e fonte menor, padrão ABNT)
+\quotingsetup {font=small, leftmargin=4cm, rightmargin=0cm}
+
+% =========================================================================
+% BIBLIOGRAFIA
+% =========================================================================
+% \usepackage{natbib}             % Gerencia citações bibliográficas no formato Autor-Data
+% \setcitestyle{authoryear,open={(},close={)}} % Configura citações para aparecerem entre parênteses duplos ((Autor, Ano))
+
+% =========================================================================
+% FORMATAÇÃO DE TEXTO E TÍTULOS
+% =========================================================================
+\edef\svtheparindent{\the\parindent} % Salva o recuo padrão da primeira linha do parágrafo
+\usepackage{parskip}                 % Adiciona espaço vertical entre parágrafos (mas zera o recuo horizontal)
+\parindent=\svtheparindent\relax     % Restaura o recuo da primeira linha que o parskip havia zerado
+\usepackage{indentfirst}             % Faz o primeiro parágrafo logo após um título também ter recuo
+\usepackage{microtype}               % Melhora o espaçamento entre letras e evita linhas "estouradas" na margem
+\usepackage{titlesec}                % Permite alterar fonte e tamanho dos títulos (\section, \subsection)
+
+% Ajusta o tamanho e estilo das fontes dos títulos e subtítulos
+\titleformat*{\section}{\large\bfseries}
+\titleformat*{\subsection}{\normalsize\bfseries}
+\titleformat*{\subsubsection}{\normalsize\it}
+\titleformat*{\paragraph}{\normalsize\it}
+\titleformat*{\subparagraph}{\normalsize\it}
+
+\usepackage{setspace}                % Controla o espaçamento entre linhas (ex: espaçamento 1,5 da ABNT)
+% \newcommand{\mathcolorbox}[2]{\colorbox{#1}{$\displaystyle #2$}} % Comando customizado para pintar fundo de equações
+\usepackage[hidelinks]{hyperref}                % [SEMPRE NO FINAL] Transforma sumário, referências e links em hiperlinks clicáveis no PDF, [hidelinks] esconde caixas vermelhas
+
+%==========================================================================
+%COMANDO PARA USAR mpm mylatexformat
+%==========================================================================
+%\endofdump <- Antes de \begin{document} para carregar as bibliotecas mais rápido
+% mpm --install=mylatexformat <- Instala biblioteca
+% pdflatex --initialize --job-name="built/preambulo" "&pdflatex" mylatexformat.ltx main.tex
