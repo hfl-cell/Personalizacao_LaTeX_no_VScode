@@ -40,7 +40,7 @@ Caso queira trocar de perfil, basta repetir o caminho: engrenagem > Perfis > Per
 Caso queira que a extensão seja trocada automaticamente à depender do tipo de arquivo aberto:
 
 1. Baixe a extensão **[Automatic Profale Switcher](https://marketplace.visualstudio.com/items?itemName=crendking.auto-profile-switcher)** em todos os perfis. Isso pode ser feito na primeira instalação clicando na engrenagem da extensão e em "Aplicar extensão a todos os perfis". 
-2. Para todos os perfiz existentes, abra a paleta de comandos com `Ctrl + Shift + P`.
+2. Para perfil principal, abra a paleta de comandos com `Ctrl + Shift + P`.
 3. Digite e selecione **`Preferences: Open User Settings (JSON)`**.
 4. Adicione as configurações desejadas dentro das chaves `{ ... }`.
 
