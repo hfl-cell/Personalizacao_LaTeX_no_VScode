@@ -9,30 +9,71 @@ Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Ove
 > [!TIP]
 > Este material disponibiliza manuais rápidos detalhando os **[pacotes e estruturas básicas](Manuais_LaTeX)**
 
+## Snippets (Atalhos de Blocos de Código)
+
+Permitem digitar 3 letras do prefixo do código (`prefix`), apertar `Tab` e gerar estruturas inteiras com o cursor pulando exatamente para onde você precisa preencher a cada novo `Tab`.
+
+Como criar: 
+
+1. Pressione `Ctrl` + `Shift` + `P`.
+2. Digite `Snippets: Configure User Snippets`.
+3. Escolha entre `Novo Arquivo Snippets Global` ou `Novo Arquivo Snippets para SEU_ARQUIVO_ABERTO`
+4. Preencha com o seu modelo. Não esquecendo das tabulações (`\t`) e quebras de linha (`\n`). Exemplo:
+
+```Json
+{
+    "Tabela Padrão": {
+        "prefix": "tab",
+        "body": [
+            "\\begin{table}[htbp]",
+            "\t\\centering",
+            "\t\\caption{${1:Título da tabela}}",
+            "\t\\label{tab:${2:rotulo}}",
+            "\t\\begin{tabular}{${3:lcr}}",
+            "\t\t\\hline",
+            "\t\t${4:Coluna 1} & ${5:Coluna 2} & ${6:Coluna 3} \\\\\\\\",
+            "\t\t\\hline",
+            "\t\t$0",
+            "\t\t\\hline",
+            "\t\\end{tabular}",
+            "\\end{table}"
+        ],
+        "description": "Cria uma tabela completa"
+    },
+    "Equação Numerada": {
+        "prefix": "eq",
+        "body": [
+            "\\begin{equation}",
+            "\t\\label{eq:${1:rotulo}}",
+            "\t$0",
+            "\\end{equation}"
+        ],
+        "description": "Cria ambiente de equação"
+    }
+}
+```
+
+> [!Tip]
+> Este acervo disponibiliza um **[Snippet padrão ABNT](Padrao-ABNT.code-snippets)**
+
+> [!IMPORTANT]
+> Atenção, o modelo acima depende de alguns pacotes como `\usepackage{booktabs}` e `\usepackage{float}`, verifique se todos os pacotes estão presentes antes de compilar. Caso contrário ocorrerá falha na compilação.
+
 ## Funções úteis
 
-### Modo Sem Distrações
+* **Modo Sem Distrações:** usando o comando `Ctrl` + `K` depois `Z` o programa entrará em tela cheia dividida entre o código e o compilado. Auxiliano na concentração. Para sair desse modo, basta apertar `Exc` duas vezes.
 
-Usando o comando `Ctrl` + `K` depois `Z` o programa entrará em tela cheia dividida entre o código e o compilado. Auxiliano na concentração. Para sair desse modo, basta apertar `Exc` duas vezes
+* **Histórico:** no ambiente "Explorador" (`Ctrl` + `Shift` + `E`), sessão embaixo da arvore de projeto há uma linha do tempo com as mudanças, permitndo desfazer alterações.
 
-### Histórico
+* **Editar todas as Ocorrências:** aperte `Ctrl` + `F2`| `Cmd` + `F2` permite editar, simultaneamente, todas as ocorrências do texto selecionado. Extremamente útil para trocar todas as \ref{} ou nome de uma imagem/equação.
 
-No ambiente "Explorador" (`Ctrl` + `Shift` + `E`), sessão embaixo da arvore de projeto há uma linha do tempo com as alterções, facilitando reverter alterações.
+* **Contador de Palavras e Caracteres (exigência de revistas/editais):** pressione `Ctrl` + `Shift` + `P` e digite "LaTeX Workshop: Count words". O total de palavras, cabeçalhos e equações aparecerá na barra inferior do VS Code.
 
-### `Ctrl` + `F2`| `Cmd` + `F2` 
+* **Pré-visualização Instantânea de Equações e TikZ:** Ao passar o cursor sobre o código de uma imagem, gráfico ou equação, automaticamente o elemento é mostrado num Pop-Up.
 
-Comando para **Editar todas as Ocorrências**: permite editar, simultaneamente, todas as ocorrências do texto selecionado. Extremamente útil para trocar todas as \ref{} ou nome de uma imagem/equação.
+* **Dobrar Recolher Seções Longas (Code Folding):** à esquerda dos \section{}, \begin{}, entre outros comandos, há uma seta que permite recolher a sessão.
 
-### Contador de Palavras e Caracteres (exigência de revistas/editais)
-
-Pressione `Ctrl` + `Shift` + `P` e digite "LaTeX Workshop: Count words". O total de palavras, cabeçalhos e equações aparecerá na barra inferior do VS Code.
-
-### Pré-visualização Instantânea de Equações e TikZ
-
-Ao passar o cursor sobre o código de uma imagem, gráfico ou equação, automaticamente o elemento é mostrado num Pop-Up.
-
-### 
-5. Dobrar (Recolher) Seções Longas (Code Folding) 
+* **Alinhar Indentação:** digite `Shift` + `Alt` + `F` em qualquer local *`.tex`, alinha a indentação de \begin e \end, chaves e tabelas, deixando o código limpo e fácil de ler.
 
 
 ## Atalhos
@@ -50,6 +91,23 @@ Ao passar o cursor sobre o código de uma imagem, gráfico ou equação, automat
 | **Pular para Próximo Erro/Aviso** | `F8` | `F8` | Navega para o próximo problema ou erro no código. |
 | **Mover Linha para Cima/Baixo** | `Alt` + `↑` / `↓` | `Option` + `↑` / `↓` | Move a linha atual ou o bloco selecionado sem precisar recortar. |
 | **Comentar / Descomentar** | `Ctrl` + `;` (ou `Ctrl` + `/`) | `Cmd` + `/` | Comenta ou descomenta a linha ou seleção atual. |
+
+### Atalhos do LaTeX WorkShop: Comandos de Formatação e Compilação
+
+| Atalho (Windows/Linux) | Código LaTeX Inserido / Ação | Resultado Compilado / Efeito |
+| :--- | :--- | :--- |
+| `Ctrl` + `L` + `B` | `\textbf{texto}` | **texto** (Negrito) |
+| `Ctrl` + `L` + `I` | `\textit{texto}` | *texto* (Itálico) |
+| `Ctrl` + `L` + `U` | `\underline{texto}` | $\underline{\text{texto}}$ (Sublinhado) |
+| `Ctrl` + `L` + `E` | `\emph{texto}` | *texto* (Ênfase) |
+| `Ctrl` + `L` + `M` | `\( \)` ou `$ $` | Entra no modo matemático em linha ($x^2$) |
+| `Ctrl` + `Alt` + `B` | Compila o projeto (`Build`) | Gera o arquivo `.pdf` atualizado |
+| `Ctrl` + `Alt` + `V` | Abre o visualizador de PDF | Exibe o PDF ao lado do código |
+| `Ctrl` + `Alt` +  `J` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **PDF** exatamente onde o cursor está no **código**|
+| `Ctrl` + `Click` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **código** exatamente onde o cursor está no **PDF** |
+
+> [!TIP]
+> Caso queira modificar algum atalho, basta clicar em `Ctrl` + `K` + `S` e editar os atalhos
 
 ### Atalhos do LaTeX WorkShop: Gatilhos Rápidos com `@`
 
@@ -105,20 +163,3 @@ Ao passar o cursor sobre o código de uma imagem, gráfico ou equação, automat
 | `@^` | `\hat{}` | 𝑥̂ | Versor / Chapéu |
 | `@_` | `\bar{}` | 𝑥̄ | Média / Barra |
 
-
-### Atalhos do LaTeX WorkShop: Comandos de Formatação e Compilação
-
-| Atalho (Windows/Linux) | Código LaTeX Inserido / Ação | Resultado Compilado / Efeito |
-| :--- | :--- | :--- |
-| `Ctrl` + `L` + `B` | `\textbf{texto}` | **texto** (Negrito) |
-| `Ctrl` + `L` + `I` | `\textit{texto}` | *texto* (Itálico) |
-| `Ctrl` + `L` + `U` | `\underline{texto}` | $\underline{\text{texto}}$ (Sublinhado) |
-| `Ctrl` + `L` + `E` | `\emph{texto}` | *texto* (Ênfase) |
-| `Ctrl` + `L` + `M` | `\( \)` ou `$ $` | Entra no modo matemático em linha ($x^2$) |
-| `Ctrl` + `Alt` + `B` | Compila o projeto (`Build`) | Gera o arquivo `.pdf` atualizado |
-| `Ctrl` + `Alt` + `V` | Abre o visualizador de PDF | Exibe o PDF ao lado do código |
-| `Ctrl` + `Alt` +  `J` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **PDF** exatamente onde o cursor está no **código**|
-| `Ctrl` + `Click` | SyncTeX (Código $\rightarrow$ PDF) | Aponta no **código** exatamente onde o cursor está no **PDF** |
-
-> [!TIP]
-> Caso queira modificar algum atalho, basta clicar em `Ctrl` + `K` + `S` e editar os atalhos
