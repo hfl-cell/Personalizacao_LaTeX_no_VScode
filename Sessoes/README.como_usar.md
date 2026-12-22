@@ -9,6 +9,12 @@ Nesse sentido, caso não saiba como usá-la, recomenda-se ler os guias do **[Ove
 > [!TIP]
 > Este material disponibiliza manuais rápidos detalhando os **[pacotes e estruturas básicas](Manuais_LaTeX)**
 
+## TEX
+
+Durante a escrita é interessante que, durante a organização das sessões, escreva na área de "Exploração" (`Ctrl` + `Shift` + `E`), onde estão a árvore do projeto e o histórico de alterações
+
+Enquanto, ao escrever cada arquivo *`.tex`, fique na área "Latex" (`Ctrl` + `Alt` + `X`), onde estão os símbolos matemáticos, as receitas de compilação e o visor de PDF.
+
 ## Snippets (Atalhos de Blocos de Código)
 
 Permitem digitar 3 letras do prefixo do código (`prefix`), apertar `Tab` e gerar estruturas inteiras com o cursor pulando exatamente para onde você precisa preencher a cada novo `Tab`.
