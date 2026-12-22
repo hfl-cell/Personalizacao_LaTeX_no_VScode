@@ -163,3 +163,7 @@ Como criar:
 | `@^` | `\hat{}` | 𝑥̂ | Versor / Chapéu |
 | `@_` | `\bar{}` | 𝑥̄ | Média / Barra |
 
+## Outras recomendações
+
+* **Gerenciador Visual de Bibliografia:** Use o programa gratuito Zotero com o plugin Better BibTeX no seu computador. No VS Code: Configure o LaTeX Workshop para ler seu arquivo .bib exportado automaticamente. Quando você digitar \cite{ no texto, o VS Code abrirá um menu suspenso permitindo pesquisar pelo título do artigo, autor ou ano em vez de precisar decorar a chave de citação.
+* **Sites de Criação de Tabelas LaTex:** use o site [conversor de tabelas](https://www.tablesgenerator.com/) ou o programa [exce12latex](https://ctan.org/pkg/excel2latex) para converter tabelas excel no modelo latex.
