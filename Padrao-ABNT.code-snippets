@@ -1,0 +1,118 @@
+{"Tabela Padrão ABNT": {
+        "prefix": "tababnt",
+        "body": [
+            "\\begin{table}[H]",
+            "\t\\centering",
+            "\t\\caption{${1:Título da tabela}}",
+            "\t\\label{tab:${2:rotulo}}",
+            "\t\\begin{tabular}{${3:lcr}}",
+            "\t\t\\hline",
+            "\t\t${4:Coluna 1} & ${5:Coluna 2} & ${6:Coluna 3} \\\\\\\\",
+            "\t\t\\hline",
+            "\t\t${7:Dado 1} & ${8:Dado 2} & ${9:Dado 3} \\\\\\\\",
+            "\t\t\\hline",
+            "\t\\end{tabular}",
+            "\t\\vspace{0.2cm}",
+            "\t\\\\",
+            "\t\\footnotesize{Fonte: ${10:Elaborado pelo autor.}}",
+            "\\end{table}",
+            "$0"],
+        "description": "Insere o esquema completo de tabela com título no topo e fonte embaixo"
+        },
+        "Quadro Padrão ABNT": {
+        "prefix": "quadro",
+        "body": [
+            "\\begin{table}[H]",
+            "\t\\centering",
+            "\t\\caption{${1:Título do quadro}}",
+            "\t\\label{qua:${2:rotulo}}",
+            "\t\\begin{tabular}{|${3:p{4cm}|p{8cm}}|}",
+            "\t\t\\hline",
+            "\t\t\\textbf{${4:Coluna 1}} & \\textbf{${5:Coluna 2}} \\\\\\\\",
+            "\t\t\\hline",
+            "\t\t${6:Texto 1} & ${7:Texto 2} \\\\\\\\",
+            "\t\t\\hline",
+            "\t\\end{tabular}",
+            "\t\\vspace{0.2cm}",
+            "\t\\\\",
+            "\t\\footnotesize{Fonte: ${8:Elaborado pelo autor.}}",
+            "\\end{table}",
+            "$0"
+        ],
+        "description": "Quadro fechado com bordas laterais e largura de coluna fixa"
+    },
+    "Citação Direta Longa (Recuo 4cm)": {
+        "prefix": "citacao",
+        "body": [
+            "\\vspace{0.3cm}",
+            "\\begin{flushright}",
+            "\t\\begin{minipage}{0.75\\textwidth}",
+            "\t\t\\footnotesize",
+            "\t\t\\singlespacing",
+            "\t\t${1:Cole aqui o texto da citação direta com mais de três linhas...} \\cite[${2:p. 45}]{${3:chave_bib}}",
+            "\t\\end{minipage}",
+            "\\end{flushright}",
+            "\\vspace{0.3cm}",
+            "$0"
+        ],
+        "description": "Citação direta com mais de 3 linhas (recuo de 4cm, fonte menor e espaçamento simples)"
+    },
+    "Equação Numerada com Legenda": {
+        "prefix": "eq",
+        "body": [
+            "\\begin{equation}",
+            "\t\\label{eq:${1:rotulo}}",
+            "\t${2:E = mc^2}",
+            "\\end{equation}",
+            "\\noindent Onde: $${3:E}$$ é ${4:descrição da variável}.",
+            "$0"
+        ],
+        "description": "Equação numerada seguida da explicação das variáveis"
+    },
+    "Subfiguras Lado a Lado": {
+        "prefix": "subfig",
+        "body": [
+            "\\begin{figure}[htbp]",
+            "\t\\centering",
+            "\t\\caption{${1:Título geral das figuras}}",
+            "\t\\label{fig:${2:rotulo_geral}}",
+            "\t\\begin{minipage}{0.48\\textwidth}",
+            "\t\t\\centering",
+            "\t\t\\includegraphics[width=\\linewidth]{imagens/${3:imagem1}}",
+            "\t\t\\\\ \\small (a) ${4:Descrição A}",
+            "\t\\end{minipage}\\hfill",
+            "\t\\begin{minipage}{0.48\\textwidth}",
+            "\t\t\\centering",
+            "\t\t\\includegraphics[width=\\linewidth]{imagens/${5:imagem2}}",
+            "\t\t\\\\ \\small (b) ${6:Descrição B}",
+            "\t\\end{minipage}",
+            "\t\\vspace{0.2cm}",
+            "\t\\\\ \\footnotesize{Fonte: ${7:Elaborado pelo autor.}}",
+            "\\end{figure}",
+            "$0"
+        ],
+        "description": "Duas imagens lado a lado sem depender de pacotes externos extras"
+    },
+    "Lista de Siglas e Abreviações": {
+        "prefix": "siglas",
+        "body": [
+            "\\chapter*{Lista de Abreviaturas e Siglas}",
+            "\\begin{tabular}{ll}",
+            "\t\\textbf{${1:ABNT}} & ${2:Associação Brasileira de Normas Técnicas} \\\\\\\\",
+            "\t\\textbf{${3:IBGE}} & ${4:Instituto Brasileiro de Geografia e Estatística} \\\\\\\\",
+            "\\end{tabular}",
+            "$0"
+        ],
+        "description": "Lista alinhada de siglas e abreviações"
+    },
+    "Bloco de Código Fonte": {
+        "prefix": "codigo",
+        "body": [
+            "\\begin{lstlisting}[language=${1:Python}, caption={${2:Descrição do código}}, label={lst:${3:rotulo}}]",
+            "${4:# Cole seu código aqui}",
+            "\\end{lstlisting}",
+            "$0"
+        ],
+        "description": "Ambiente para inserir trechos de código de programação"
+    }
+}
