@@ -16,7 +16,7 @@ Serviços como **OneDrive**, **Google Drive** e **Dropbox** tentam sincronizar a
 
 ### Comente `microtype`:
 
-O pacote é essencial para manter um bom padrão de diagramação do texto e das tipografias, mas consome muito tempo em testos longos. Prefira comentar  (% \usepackage{microtype}) durante a escrita e só ative na versão final.
+O pacote é essencial para manter um bom padrão de diagramação do texto, mas consome muito tempo em documentos longos. Prefira comentar  (% \usepackage{microtype}) durante a escrita e só ative na versão final.
 
 ### Ative o modo rascunho (`draft`)
 Adicione a opção `draft` na classe do seu documento durante a escrita:
