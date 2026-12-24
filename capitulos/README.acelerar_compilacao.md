@@ -2,6 +2,104 @@
 
 Em documentos longos, um dos maiores empecilhos no processo criativo acaba sendo esperar para compilar o documento, especialmente se ele for extenso, repleto de citações e gráficos. Por isso, seguem dicas para reduzir tal espera.
 
+## Boas Práticas para Acelerar a Compilação em LaTeX
+
+Além do pré-carregamento do preâmbulo (`.fmt`), aplicar estas técnicas reduz drasticamente o tempo de espera em documentos grandes:
+
+### Ative o modo rascunho (`draft`)
+Adicione a opção `draft` na classe do seu documento durante a escrita:
+
+```latex
+\documentclass[12pt, a4paper, draft]{article}
+```
+O compilador ignora o processamento de imagens pesadas e exibe apenas caixas vazias com o nome do arquivo no lugar. Lembre-se de remover a opção `draft` ao gerar a versão final.
+
+### Compile apenas o capítulo atual com `\includeonly`
+
+Para documentos extensos (como teses ou livros) divididos em vários arquivos com `\include{capitulo1}`, adicione o comando `\includeonly` no preâmbulo. O LaTeX processa apenas o arquivo especificado, mas preserva a numeração correta de páginas, figuras e referências dos demais capítulos.
+
+Passo a passo da estrutura:
+
+1. Divida o projeto em arquivos: Crie um arquivo *`.tex` para cada capítulo (ex.: cap1.tex, cap2.tex, cap3.tex). Nesses arquivos, coloque apenas o conteúdo (começando direto com `\chapter{...}` ou `\section{...}`), sem `\documentclass` nem `\begin{document}`.
+2. Use `\include` (e não `\input`) no arquivo principal: O \includeonly só funciona se os capítulos forem chamados com `\include{nome_sem_extensao}`.
+3. Ative o filtro no preâmbulo:
+
+```Latex
+\documentclass[12pt,a4paper]{report}
+
+Todos os seus pacotes
+
+% --- Preencha aqui apenas os capítulos que está editando agora ---
+\includeonly{cap2} 
+% Dica: para compilar mais de um, separe por vírgula sem espaços: \includeonly{cap1,cap2}
+
+\begin{document}
+  \tableofcontents
+  \include{cap1} % Será pulado, mas a numeração dele será respeitada
+  \include{cap2} % Único capítulo que será compilado agora
+  \include{cap3} % Será pulado
+\end{document}
+```
+
+Regras de ouro do `\includeonly`:
+* **Compile tudo 1 vez antes:** Na primeira compilação do projeto, comente o `\includeonly` (% \includeonly{...}) para que o LaTeX gere os arquivos .aux de todos os capítulos na pasta `build/`. Depois, ative o filtro.
+* **Atenção com o `.fmt`:** Como o `\includeonly` muda com frequência conforme você troca de capítulo, coloque-o abaixo da linha `&endofdump`. Assim você não precisa regerar o `.fmt` toda vez que mudar de capítulo.
+
+### Faça compilações simples no dia a dia
+* **Durante a escrita:** Configure seu atalho padrão (`Ctrl + Alt + B`) para rodar o `pdflatex` **uma única vez**.
+* **Na revisão final:** Utilize receitas completas (como `latexmk` ou `pdflatex` + `biber`) apenas quando precisar atualizar referências cruzadas, sumário e bibliografia.
+
+### Externalize gráficos complexos (`TikZ` / `PGFPlots`)
+
+Por padrão, o `TikZ` recalcula e redesenha todas as linhas e curvas a cada compilação. Ao ativar a biblioteca `external`, cada ambiente `tikzpicture` é exportado como um arquivo PDF individual e reutilizado nas compilações seguintes — o LaTeX só recompila um gráfico se o código daquele desenho específico for alterado.
+
+#### Passo 1: Configure o preâmbulo do arquivo `.tex`
+Adicione a biblioteca `external` e defina a pasta `build/` como destino dos gráficos cacheados *(se você usa pré-compilação `.fmt`, essas linhas podem ficar **acima** de `\csname endofdump\endcsname`)*:
+
+```Latex
+\usepackage{tikz}
+\usetikzlibrary{external}
+
+% Salva os PDFs cacheados dentro da pasta build/
+\tikzexternalize[prefix=build/]
+```
+
+#### Passo 2: Ative a flag `--shell-escape` no VS Code
+Por segurança, o compilador bloqueia a criação de arquivos externos por padrão. Adicione `"--shell-escape"` nos argumentos da sua ferramenta de compilação no `settings.json`:
+
+```json
+{
+  "name": "pdflatex-rapido",
+  "command": "pdflatex",
+  "args": [
+    "-synctex=1",
+    "-interaction=nonstopmode",
+    "-file-line-error",
+    "--shell-escape",
+    "--include-directory=%OUTDIR%",
+    "-output-directory=%OUTDIR%",
+    "%DOC%"
+  ]
+}
+```
+
+#### Boas práticas ao usar o cache de gráficos
+* **Primeira compilação:** Levará o tempo normal para gerar os arquivos (ex.: `build/main-figure0.pdf`, `build/main-figure1.pdf`). Da segunda em diante, o carregamento será instantâneo.
+* **Nomeando gráficos manualmente:** Para evitar que todos os gráficos seguintes sejam recompilados caso você insira uma nova figura no início do texto, defina um nome fixo logo antes do ambiente:
+* 
+  ```latex
+  \tikzsetnextfilename{grafico-tensao}
+  \begin{tikzpicture}
+    % código do gráfico...
+  \end{tikzpicture}
+  ```
+
+
+### Evite compilar em pastas sincronizadas na nuvem
+
+Serviços como **OneDrive**, **Google Drive** e **Dropbox** tentam sincronizar arquivos temporários (`.aux`, `.log`, `.synctex.gz`) a cada segundo durante a compilação, causando bloqueios de leitura/escrita e lentidão. Mantenha o projeto em uma pasta local (ex.: `C:\Projetos\`) usando **Git** para versionamento, ou pause a sincronização da nuvem enquanto estiver editando.
+
+
 ## Pacote `mylatexformat`
 
 Este pacote cria um arquivo *`.fmt`, o qual encurta o carregamento das bibliotecas, acelerando a compilação.
@@ -116,3 +214,5 @@ A cada mudança de pacotes, um novo *`.fmt` tem que ser gerado. Para facilitar i
 
 > [!Note]
 > Sempre comente a primeira linha `%%&main` antes de gerar o preambulo. Caso contrário ocorrerá erro de auto referenciamento.
+
+
