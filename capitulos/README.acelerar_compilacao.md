@@ -118,7 +118,10 @@ Em seguida, crie o arquivo rodando no terminal (`Ctrl`+`'`) o comando à seguir:
 ```Powersheel
 pdflatex --initialize --job-name="built/main" "&pdflatex" mylatexformat.ltx main.tex
 ```
-**Note** o nome e pasta em que o arquivo será salvo é escolhido mudando a variável `"built/main"`. No caso, esse comando gera um arquivo `main.fmt` na pasta `built/`.
+**Note:** o nome e pasta em que o arquivo será salvo é escolhido mudando a variável `"built/main"`. No caso, esse comando gera um arquivo `main.fmt` na pasta `built/`.
+
+> [!tip]
+> Gere vários preâmbulos diferentes com o comando no terminal, trocando os pacotes usados com mais facilidade
 
 Em seguida, insira no preambulo a seguinte estrutura:
 
@@ -217,5 +220,3 @@ A cada mudança de pacotes, um novo *`.fmt` tem que ser gerado. Para facilitar i
 
 > [!Note]
 > Sempre comente a primeira linha `%%&main` antes de gerar o preambulo. Caso contrário ocorrerá erro de auto referenciamento.
-
-
