@@ -206,18 +206,7 @@ Define os comandos individuais que o VS Code pode executar no terminal por trás
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
-                "-output-directory=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "pdflatex-rapido",
-            "command": "pdflatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
+                "--include-directory=%OUTDIR%",
                 "-output-directory=%OUTDIR%",
                 "%DOC%"
             ],
@@ -265,7 +254,7 @@ Combina as ferramentas definidas acima em fluxos prontos que aparecem no menu de
         {
             "name": "2. Compilacao Rapida (1x)",
             "tools": [
-                "pdflatex-rapido",
+                "pdflatex",
                 "copiar-pdf"
             ]
         },
