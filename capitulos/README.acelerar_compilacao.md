@@ -14,6 +14,10 @@ Alicar estas técnicas reduz drasticamente o tempo de espera em documentos grand
 
 Serviços como **OneDrive**, **Google Drive** e **Dropbox** tentam sincronizar arquivos temporários (`.aux`, `.log`, `.synctex.gz`) a cada segundo durante a compilação, causando bloqueios de leitura/escrita e lentidão. Mantenha o projeto em uma pasta local (ex.: `C:\Projetos\`) usando **Git** para versionamento, ou pause a sincronização da nuvem enquanto estiver editando.
 
+### Comente `microtype`:
+
+O pacote é essencial para manter um bom padrão de diagramação do texto e das tipografias, mas consome muito tempo em testos longos. Prefira comentar  (% \usepackage{microtype}) durante a escrita e só ative na versão final.
+
 ### Ative o modo rascunho (`draft`)
 Adicione a opção `draft` na classe do seu documento durante a escrita:
 
