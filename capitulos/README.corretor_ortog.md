@@ -125,7 +125,10 @@ Limita o uso de memória RAM do motor Java do corretor a 512 MB (evitando travam
 }
 ```
 
-**Dica de Desempenho (RAM):** O valor `"ltex.java.maximumHeapSize": 512` economiza memória, mas pode deixar a revisão lenta em documentos longos (como TCCs ou dissertações). Se o seu computador tiver **8 GB de RAM ou mais**, recomenda-se aumentar esse valor para **`1024`** ou **`2048`**.
+> [!important]
+> O valor `"ltex.java.maximumHeapSize": 512` economiza memória, mas pode deixar a revisão lenta em documentos longos (como TCCs ou dissertações). Além disso, ao atingir o limite de memória, o programa pode forçar o encerramento do LTeX+, impedindo a correção. Caso ocorram esses problemas, tente aumentar esse valor para **`1024`** ou **`2048`**.
+
+#### Controle de Verificação
 
 Outra forma de agilizar a correção e limitar o uso de RAM é usar comandos para limitar qual texto será corrigido:
 
