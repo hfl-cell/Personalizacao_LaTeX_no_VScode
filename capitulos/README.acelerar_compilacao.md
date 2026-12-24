@@ -4,7 +4,15 @@ Em documentos longos, um dos maiores empecilhos no processo criativo acaba sendo
 
 ## Boas Práticas para Acelerar a Compilação em LaTeX
 
-Além do pré-carregamento do preâmbulo (`.fmt`), aplicar estas técnicas reduz drasticamente o tempo de espera em documentos grandes:
+Alicar estas técnicas reduz drasticamente o tempo de espera em documentos grandes:
+
+### Faça compilações simples no dia a dia
+* **Durante a escrita:** Configure seu atalho padrão (`Ctrl + Alt + B`) para rodar o `pdflatex` **uma única vez**.
+* **Na revisão final:** Utilize receitas completas (como `latexmk` ou `pdflatex` + `biber`) apenas quando precisar atualizar referências cruzadas, sumário e bibliografia. Conforme descrito em [Ferramentas de Compilação](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.personalizacao.md#ferramentas-de-compila%C3%A7%C3%A3o-tools)
+
+### Evite compilar em pastas sincronizadas na nuvem
+
+Serviços como **OneDrive**, **Google Drive** e **Dropbox** tentam sincronizar arquivos temporários (`.aux`, `.log`, `.synctex.gz`) a cada segundo durante a compilação, causando bloqueios de leitura/escrita e lentidão. Mantenha o projeto em uma pasta local (ex.: `C:\Projetos\`) usando **Git** para versionamento, ou pause a sincronização da nuvem enquanto estiver editando.
 
 ### Ative o modo rascunho (`draft`)
 Adicione a opção `draft` na classe do seu documento durante a escrita:
@@ -44,10 +52,6 @@ Todos os seus pacotes
 Regras de ouro do `\includeonly`:
 * **Compile tudo 1 vez antes:** Na primeira compilação do projeto, comente o `\includeonly` (% \includeonly{...}) para que o LaTeX gere os arquivos .aux de todos os capítulos na pasta `build/`. Depois, ative o filtro.
 * **Atenção com o `.fmt`:** Como o `\includeonly` muda com frequência conforme você troca de capítulo, coloque-o abaixo da linha `&endofdump`. Assim você não precisa regerar o `.fmt` toda vez que mudar de capítulo.
-
-### Faça compilações simples no dia a dia
-* **Durante a escrita:** Configure seu atalho padrão (`Ctrl + Alt + B`) para rodar o `pdflatex` **uma única vez**.
-* **Na revisão final:** Utilize receitas completas (como `latexmk` ou `pdflatex` + `biber`) apenas quando precisar atualizar referências cruzadas, sumário e bibliografia.
 
 ### Externalize gráficos complexos (`TikZ` / `PGFPlots`)
 
@@ -93,11 +97,6 @@ Por segurança, o compilador bloqueia a criação de arquivos externos por padr�
     % código do gráfico...
   \end{tikzpicture}
   ```
-
-
-### Evite compilar em pastas sincronizadas na nuvem
-
-Serviços como **OneDrive**, **Google Drive** e **Dropbox** tentam sincronizar arquivos temporários (`.aux`, `.log`, `.synctex.gz`) a cada segundo durante a compilação, causando bloqueios de leitura/escrita e lentidão. Mantenha o projeto em uma pasta local (ex.: `C:\Projetos\`) usando **Git** para versionamento, ou pause a sincronização da nuvem enquanto estiver editando.
 
 
 ## Pacote `mylatexformat`
