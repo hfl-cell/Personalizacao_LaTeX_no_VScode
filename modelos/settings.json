@@ -142,18 +142,7 @@
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
-                "-output-directory=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "xelatex",
-            "command": "xelatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
+                "--include-directory=%OUTDIR%",
                 "-output-directory=%OUTDIR%",
                 "%DOC%"
             ],
@@ -167,25 +156,47 @@
                 "%DOCFILE%"
             ],
             "env": {}
-        }
+        },
+        {
+        "name": "gerar-fmt",
+        "command": "pdflatex",
+        "args": [
+            "-ini",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "-output-directory=%OUTDIR%",
+            "-jobname=%DOCFILE%",
+            "&pdflatex mylatexformat.ltx %DOC_EXT%"
+        ]
+        },
     ],
+    "[latex]": {
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    },
     "latex-workshop.latex.recipes": [
         {
-            "name": "1. Compilacao Completa (latexmk)",
+            "name": "Compilacao Rapida (1x)",
+            "tools": [
+                "pdflatex",
+                "copiar-pdf"
+            ]
+        },
+         {
+            "name": "Gerar Preâmbulo (.fmt em build/)",
+            "tools": [
+            "gerar-fmt"
+            ]
+        },
+        {
+            "name": "Compilacao Completa (latexmk)",
             "tools": [
                 "latexmk",
                 "copiar-pdf"
             ]
         },
         {
-            "name": "2. Compilacao Rapida (1x)",
-            "tools": [
-                "pdflatex",
-                "copiar-pdf"
-            ]
-        },
-        {
-            "name": "3. Manual (pdflatex + biber + pdflatex 2x)",
+            "name": "Manual (pdflatex + biber + pdflatex 2x)",
             "tools": [
                 "pdflatex",
                 "biber",
