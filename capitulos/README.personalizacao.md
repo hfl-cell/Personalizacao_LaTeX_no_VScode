@@ -8,7 +8,7 @@ Todas as funções extras a seguir são ativadas inserindo chaves no arquivo de 
 
 > **Cuidado:** atente-se ao uso das vírgulas, aspas e dois-pontos.
 
-Todas as personalizações estão prontas para copiar no **[settings.json](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/settings.json)**.  Mesmo que não tenha alguma das extensões necessárias o código funcionará normalmente.
+Todas as personalizações estão prontas para copiar no **[settings.json](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/modelos/settings.json)**.  Mesmo que não tenha alguma das extensões necessárias o código funcionará normalmente.
 
 >ATENÇÃO: Ainda assim, várias configurações do "settings.json" disponível dependem da estrutura de pastas utilizada para organizar o arquivo, sendo recomendado adaptá-la conforme detalhado em *[Extrutura de Pastas](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.personalizacao.md#colagem-inteligente-de-imagens-latex-utilities)*.
 
