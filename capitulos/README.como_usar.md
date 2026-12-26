@@ -60,7 +60,7 @@ Como criar:
 ```
 
 > [!Tip]
-> Este acervo disponibiliza um **[Snippet padrão ABNT](Padrao-ABNT.code-snippets)**
+> Este acervo disponibiliza um **[Snippet padrão ABNT](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/modelos/Padrao-ABNT.code-snippets)**
 
 > [!IMPORTANT]
 > Atenção, o modelo acima depende de alguns pacotes como `\usepackage{booktabs}` e `\usepackage{float}`, verifique se todos os pacotes estão presentes antes de compilar. Caso contrário ocorrerá falha na compilação.
