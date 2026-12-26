@@ -4,8 +4,9 @@ No VS Code há a criação de arquivos temporários e o uso de diversos arquivos
 
 > [!NOTE]
 > Para que as seguintes pastas funcionem adequadamente, inserindo seus respectivos arquivos automaticamente, é necessário que estejam corretamente configuradas algumas personalizações: **[colar imagens](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.personalizacao.md#colagem-inteligente-de-imagens-latex-utilities)**, **[pasta built](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.personalizacao.md#pasta-de-sa%C3%ADda-built-e-limpeza-de-arquivos-tempor%C3%A1rios)**, **[ferramentas de compilação](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.personalizacao.md#ferramentas-de-compila%C3%A7%C3%A3o-tools)** e **[receitas](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Sessoes/README.personalizacao.md#receitas-de-compila%C3%A7%C3%A3o-recipes)**.
->
-> Este repertório disponibiliza um **[Modelo de Relatório]()** para rodar no VS Code.
+
+> [!tip]
+> Este repertório disponibiliza um **[Modelo de Relatório](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/releases/tag/VS_Code)** para rodar no VS Code.
 
 Crie uma pasta principal (ex: Meu_Artigo ou TCC) com a seguinte estrutura:
 
