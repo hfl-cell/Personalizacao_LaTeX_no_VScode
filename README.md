@@ -2,6 +2,10 @@
 
 Guia completo com arquivos de configuração prontos (*plug-and-play*) para transformar o **Visual Studio Code** em um editor científico de alta produtividade para relatórios de engenharia, TCCs e artigos acadêmicos.
 
+## 🖼️ Fluxo de Trabalho na Prática
+
+![Preview VS Code e LaTeX]()
+
 ## 🎯 Por que usar um compilador local (off-line)?
 
 O **LaTeX** é o padrão-ouro para produzir documentos técnicos com equações, gráficos, tabelas e referências de forma ágil e padronizada — sendo indispensável na engenharia, pesquisa científica e áreas de exatas. 
@@ -20,10 +24,6 @@ Este repositório funciona como um **kit de produtividade e documentação técn
 2. **Arquivos pré-testados (*plug-and-play*):** Configurações de ambiente (`settings.json`), atalhos matemáticos (*snippets*) e modelos prontos para eliminar erros comuns de compilação.
 
 > **⚠️ Nota de Compatibilidade:** Todas as configurações, caminhos e testes deste guia foram validados em ambiente **Windows**. Caso utilize Linux ou macOS, alguns diretórios e comandos de terminal podem variar.
-
-## 🖼️ Fluxo de Trabalho na Prática
-
-![Preview VS Code e LaTeX](docs/preview_latex_vscode.png)
 
 ## 🗺️ Sumário Guiado
 
