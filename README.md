@@ -4,7 +4,7 @@ Guia completo com arquivos de configuração prontos (*plug-and-play*) para tran
 
 ## 🖼️ Fluxo de Trabalho na Prática
 
-![Preview VS Code e LaTeX]()
+
 
 ## 🎯 Por que usar um compilador local (off-line)?
 
