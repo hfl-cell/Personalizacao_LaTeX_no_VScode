@@ -4,7 +4,7 @@ Guia completo com arquivos de configuração prontos (*plug-and-play*) para tran
 
 ## 🖼️ Fluxo de Trabalho na Prática
 
-<video src="https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/Video%20Demonstracao%20(1).mp4"></video>
+https://github.com/user-attachments/assets/b4cbffc2-e467-40fc-80ae-ad3b2566e691
 
 ## 🎯 Por que usar um compilador local (off-line)?
 
