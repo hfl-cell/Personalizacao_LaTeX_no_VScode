@@ -6,6 +6,8 @@
 | :--- | :---: | ---: |
 </div>
 
+---
+
 # Configuração das personalizações
 
 Todas as funções extras a seguir são ativadas inserindo chaves no arquivo de configurações do usuário (`settings.json`):
@@ -333,7 +335,7 @@ Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens:
     }
 ]
 ```
-
+---
 <br>
 
 <div align="center">
