@@ -82,5 +82,5 @@ No **Perfil Padrão**, insira esse código para permitir que a troca funcione me
 <div align="center">
   
 | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.personalizacao.md) |
-| :--- | :---: | ---: |
+| :---: | ---: |
 </div>
