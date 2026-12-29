@@ -1,3 +1,13 @@
+<br>
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
+| :--- | :---: | ---: |
+</div>
+
+---
+
 # Dicas de uso para o VS Code
 
 Nessa etapa, forcara-se em detalhar atalhos, ferramentas e recursos nativos do programa que melhoram a experiência de escrita e compilação. Não tendo como foco explicar o uso da linguagem LaTeX ou seu funcionamento.
@@ -173,3 +183,11 @@ Como criar:
 
 * **Gerenciador Visual de Bibliografia:** Use o programa gratuito Zotero com o plugin Better BibTeX no seu computador. No VS Code: Configure o LaTeX Workshop para ler seu arquivo .bib exportado automaticamente. Quando você digitar \cite{ no texto, o VS Code abrirá um menu suspenso permitindo pesquisar pelo título do artigo, autor ou ano em vez de precisar decorar a chave de citação.
 * **Sites de Criação de Tabelas LaTex:** use o site [conversor de tabelas](https://www.tablesgenerator.com/) ou o programa [exce12latex](https://ctan.org/pkg/excel2latex) para converter tabelas excel no modelo latex.
+
+---
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
+| :--- | :---: | ---: |
+</div>
