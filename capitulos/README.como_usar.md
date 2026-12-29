@@ -8,7 +8,7 @@
 
 ---
 
-# Dicas de uso para o VS Code
+# Aumentando a produtividade
 
 Nessa etapa, forcara-se em detalhar atalhos, ferramentas e recursos nativos do programa que melhoram a experiência de escrita e compilação. Não tendo como foco explicar o uso da linguagem LaTeX ou seu funcionamento.
 
