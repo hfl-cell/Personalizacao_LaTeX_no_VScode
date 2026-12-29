@@ -1,3 +1,11 @@
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.acelerar_compilacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) |
+| :--- | :---: |
+</div>
+
+---
+
 # Corretores Ortográficos
 
 Para contribuir com o processo de escrita, é conveniente um revisor ortográfico que rode no programa de escrita. Nesse sentido, vale à pena destacar algumas opções:
@@ -220,3 +228,10 @@ Para evitar que a IA traduza comandos, altere chaves de citação (`\cite`) ou m
 
 * **Aprimoramento de Estilo Acadêmico (Coesão e Clareza):**
   > *"Revise este trecho para melhorar a fluidez, clareza, coesão e o tom formal/impessoal adequado a um texto científico em português (PT-BR). Elimine repetições de palavras e torne as frases mais diretas. REGRA CRÍTICA: Não altere, não traduza e não remova nenhum comando ou estrutura em LaTeX."*
+
+---
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.acelerar_compilacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) |
+| :--- | :---: |
+</div>
