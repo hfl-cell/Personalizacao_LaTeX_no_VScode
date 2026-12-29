@@ -1,3 +1,11 @@
+<br>
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| :--- | :---: | ---: |
+</div>
+
 # Configuração das personalizações
 
 Todas as funções extras a seguir são ativadas inserindo chaves no arquivo de configurações do usuário (`settings.json`):
@@ -326,3 +334,10 @@ Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens:
 ]
 ```
 
+<br>
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| :--- | :---: | ---: |
+</div>
