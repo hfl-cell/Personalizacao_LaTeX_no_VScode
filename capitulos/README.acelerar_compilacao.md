@@ -1,3 +1,11 @@
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.como_usar.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.corretor_ortog.md) |
+| :--- | :---: | ---: |
+</div>
+
+---
+
 # Acelerar a Compilação
 
 Em documentos longos, um dos maiores empecilhos no processo criativo acaba sendo esperar para compilar o documento, especialmente se ele for extenso, repleto de citações e gráficos. Por isso, seguem dicas para reduzir tal espera.
@@ -220,3 +228,10 @@ A cada mudança de pacotes, um novo *`.fmt` tem que ser gerado. Para facilitar i
 
 > [!Note]
 > Sempre comente a primeira linha `%%&main` antes de gerar o preambulo. Caso contrário ocorrerá erro de auto referenciamento.
+
+---
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.como_usar.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.corretor_ortog.md) |
+| :--- | :---: | ---: |
+</div>
