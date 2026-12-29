@@ -34,10 +34,11 @@ Navegue pelos módulos abaixo de acordo com a sua necessidade:
 | **00** | **[Manuais LaTeX](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/tree/main/Manuais_LaTeX)** | Manuais rápidos com os comandos, estruturas e recursos da linguagem LaTeX. | `Consulta` |
 | **01** | **[Instalação e Compiladores](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.instalacao.md)** | Preparação do MiKTeX e integração inicial com o VS Code. | `15 min` |
 | **02** | **[Otimização Personalizada](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.personalizacao.md)** | Ajustes que melhoram a escrita, navegação, visualização do PDF e uso de memória. | `5 min` |
-| **03** | **[Aumentando a Produtividade](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.como_usar.md)** | Atalhos de teclado, modelos prontos a um clique (*Snippets*) e funções essenciais. | `10 min` |
-| **04** | **[Acelerando a Compilação](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.acelerar_compilacao.md)** | Configurações e boas práticas para reduzir o tempo de compilação e poupar processamento. | `15 min` |
-| **05** | **[Corretores Ortográficos](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.corretor_ortog.md)** | Ferramentas para revisar seu texto enquanto digita, de extensões básicas a corretores com IA. | `8 min` |
-| **06** | **[Estrutura do Documento](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.estrutura_pastas_compilacao.md)** | Como modularizar projetos em vários arquivos para evitar falhas de compilação e manter a organização. | `5 min` |
+| **03** | **[Estrutura do Documento](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.estrutura_pastas_compilacao.md)** | Como modularizar projetos em vários arquivos para evitar falhas de compilação e manter a organização. | `5 min` |
+| **04** | **[Aumentando a Produtividade](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.como_usar.md)** | Atalhos de teclado, modelos prontos a um clique (*Snippets*) e funções essenciais. | `10 min` |
+| **05** | **[Acelerando a Compilação](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.acelerar_compilacao.md)** | Configurações e boas práticas para reduzir o tempo de compilação e poupar processamento. | `15 min` |
+| **06** | **[Corretores Ortográficos](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode/blob/main/capitulos/README.corretor_ortog.md)** | Ferramentas para revisar seu texto enquanto digita, de extensões básicas a corretores com IA. | `8 min` |
+
 
 
 ## ⚡ Uso Rápido (Arquivos de Configuração)
