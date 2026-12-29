@@ -1,3 +1,13 @@
+<br>
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| :--- | :---: | ---: |
+</div>
+
+---
+
 # Estrutura de Pastas do Documento
 
 No VS Code há a criação de arquivos temporários e o uso de diversos arquivos externos durante o processo de compilação, facilmente poluindo o diretório e, assim, dificultando o processo de escrita. Além disso, algumas personalizações, como colar imagens, dependem da existência de certas pastas. Por isso, é essencial organizar o projeto em pastas:
@@ -76,3 +86,11 @@ Bla-bla-bla
 ```
 > [!Important]
 > Caso o main.tex esteja no mesmo diretório que as sessões, substitua por `% !TEX root = seu_arquivo_principal.tex`
+
+---
+
+<div align="center">
+  
+| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| :--- | :---: | ---: |
+</div>
