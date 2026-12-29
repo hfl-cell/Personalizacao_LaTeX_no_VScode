@@ -2,7 +2,7 @@
 
 <div align="center">
   
-| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
+| [⬅️ Seção Anterior](README.estrutura_pastas_compilacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.acelerar_compilacao.md) |
 | :--- | :---: | ---: |
 </div>
 
@@ -188,6 +188,6 @@ Como criar:
 
 <div align="center">
   
-| [⬅️ Seção Anterior](README.personalizacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
+| [⬅️ Seção Anterior](README.estrutura_pastas_compilacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.acelerar_compilacao.md) |
 | :--- | :---: | ---: |
 </div>
