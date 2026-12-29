@@ -2,7 +2,7 @@
 
 <div align="center">
   
-| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
 | :--- | :---: | ---: |
 </div>
 
@@ -340,6 +340,6 @@ Caso queira que o comando `Ctrl+V` cole tanto texto quanto imagens:
 
 <div align="center">
   
-| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.como_usar.md) |
+| [⬅️ Seção Anterior](README.instalacao.md) | [📑 Voltar ao Sumário](https://github.com/hfl-cell/Personalizacao_LaTeX_no_VScode#%EF%B8%8F-sum%C3%A1rio-guiado) | [Próxima Seção ➡️](README.estrutura_pastas_compilacao.md) |
 | :--- | :---: | ---: |
 </div>
